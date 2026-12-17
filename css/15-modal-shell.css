@@ -1,0 +1,68 @@
+/* ONE MODAL SHELL. Every pop-up modal follows Edit Exhibition (.ax, css/09):
+   white, 16px corners, deep soft shadow, 36px sides;
+   header: 24px from the top, title 18/28 bold, 40px grey ✕ on the right, a line 16px under it, stays put while the middle scrolls;
+   footer: a line above, CTAs right-aligned, 40px tall bold buttons, 24px from the bottom, stays put;
+   middle: labels 16/24 medium (css/07), inputs 40px, 6px corners, slate-300 border.
+   Loaded last so it wins over each modal's older one-off padding. */
+.scrim>.modal.modal{border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.25);padding:0 26px 0 36px;scrollbar-gutter:stable}
+.scrim>.modal.modal::-webkit-scrollbar{width:10px}
+.scrim>.modal.modal::-webkit-scrollbar-thumb{background:var(--border-base);border-radius:999px}
+.scrim>.modal.modal::-webkit-scrollbar-track{background:transparent}
+/* overflow:visible modals (Add media) have no scrollbar, so no gutter: 36px both sides */
+.scrim>.modal.am-modal{padding:0 36px;scrollbar-gutter:auto}
+/* header */
+.scrim>.modal>.m-head{position:sticky;top:0;z-index:4;background:#fff;padding:24px 0 16px;margin-bottom:4px;border-bottom:1px solid var(--border)}
+.scrim>.modal>.m-head h2{font:700 18px/28px var(--f-ui);color:var(--text-primary);margin:0}
+.scrim>.modal>.m-head p{font:400 14px/20px var(--f-ui);color:var(--text-muted)}
+.scrim>.modal>.m-head .r{min-height:40px}
+/* no header row (compact dialogs): the first block still starts 24px down */
+.scrim>.modal>:first-child:not(.m-head){margin-top:24px}
+.scrim>.modal>:last-child:not(.m-foot){margin-bottom:24px}
+/* ✕: same 40px grey rounded square and 20px icon as Edit Exhibition */
+.scrim .modal .xbtn{width:40px;height:40px;border-radius:8px;background:var(--surface-muted,#f1f5f9)}
+.scrim .modal .xbtn:hover{background:var(--slate-200,#e2e8f0)}
+.scrim .modal .xbtn img{width:20px;height:20px}
+/* footer */
+.scrim>.modal>.m-foot{position:sticky;bottom:0;z-index:4;background:#fff;margin-top:auto;padding:16px 0 24px;border-top:1px solid var(--border);justify-content:flex-end;gap:12px}
+.scrim>.modal>.m-foot.spread{justify-content:space-between}
+.scrim .modal .m-foot .btn{height:40px;font-weight:700}
+.scrim .modal .m-foot .btn.sm{height:40px}
+/* compact confirm dialogs: same title, text and buttons as the shell */
+.scrim>.modal.dialog{border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.scrim>.modal.dialog>h2{font:700 18px/28px var(--f-ui);color:var(--text-primary);margin:24px 0 0}
+.scrim>.modal.dialog>p{font:400 14px/20px var(--f-ui);color:var(--text-muted)}
+/* inputs: Edit Exhibition field (.ax-in) */
+.scrim .modal :is(.field-in,input.in,.mu-f>input,.cf input[type=text],.fgrp>input[type=text],.fgrp>input:not([type]),.fcol>input[type=text],.fcol>input:not([type])):not(.sm):not([hidden]){height:40px;box-sizing:border-box;padding:0 16px;border:1px solid var(--border-strong);border-radius:6px;font:400 14px/20px var(--f-ui);color:var(--text-primary);background:#fff}
+.scrim .modal :is(textarea.ta,.fgrp>textarea,.fcol>textarea,.mu-f>textarea){box-sizing:border-box;padding:10px 16px;border:1px solid var(--border-strong);border-radius:6px;font:400 14px/20px var(--f-ui);color:var(--text-primary)}
+.scrim .modal :is(.big-in,.slug){border-color:var(--border-strong);border-radius:6px}
+/* Screen settings (.cust): fields laid out like Edit Exhibition, label on top (16/24 medium), field underneath, 20px between fields */
+.scrim .modal .cust-fields{gap:20px;padding:0 0 4px;border-top:0}
+.scrim .modal .cust-fields>.cf{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:0;padding:0}
+.scrim .modal .cust-fields>.cf>.field-in,.scrim .modal .cust-fields>.cf>.cf-urlc{align-self:stretch;width:100%}
+.scrim .modal .cust-fields .field-in.sm{height:40px;box-sizing:border-box;padding:0 16px;border:1px solid var(--border-strong);border-radius:6px;font:400 14px/20px var(--f-ui);color:var(--text-primary)}
+.scrim .modal .cust-fields .cf-urlc .cpy-btn{height:40px}
+.scrim .modal .cust-fields .cf-hint{font-size:12px;line-height:16px;color:var(--text-muted)}
+/* Section details (.md-sd): fields laid out like Edit Exhibition. Label on top (16/24 medium), field underneath,
+   the small helper line moves under the field (.ax-hint style), 20px between fields; inputs 40px like .ax-in */
+.scrim .modal .md-sd{gap:20px}
+.scrim .modal .md-sd>.fgrp,.scrim .modal .md-sd .sd-row>.fgrp{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+.scrim .modal .md-sd>.fgrp:not(.txx-entry)>.lbl-row{display:contents}
+.scrim .modal .md-sd>.fgrp:not(.txx-entry)>.lbl-row>span{order:3;font:400 12px/16px var(--f-ui);color:var(--text-muted)}
+.scrim .modal .md-sd>.fgrp:not(.txx-entry)>.lbl-row>b{order:1}
+.scrim .modal .md-sd>.fgrp:not(.txx-entry)>:not(.lbl-row){order:2}
+.scrim .modal .md-sd .big-in{height:40px;box-sizing:border-box;padding:0 12px 0 16px;gap:8px;background:#fff}
+.scrim .modal .md-sd .big-in input{font:400 14px/20px var(--f-ui);color:var(--text-primary)}
+.scrim .modal .md-sd .big-in img{width:16px;height:16px;opacity:.7}
+.scrim .modal .md-sd .slug{height:40px;box-sizing:border-box;padding:0 8px 0 8px}
+.scrim .modal .md-sd .slug input{font:400 14px/20px var(--f-ui);color:var(--text-primary)}
+.scrim .modal .md-sd textarea.ta{height:112px;padding:10px 16px;border:1px solid var(--border-strong);border-radius:6px;font:400 14px/20px var(--f-ui)}
+.scrim .modal .md-sd :is(.big-in,.slug):focus-within,.scrim .modal .md-sd textarea.ta:focus{border-color:var(--border-focus);outline:0}
+/* Screen settings: 30% shorter than its full height (726 → ~510px at 1440×900); header and footer stay, the fields scroll */
+.scrim>.modal.cust:has(>.m-head):has(>.m-foot){max-height:min(510px,calc((100vh - 48px) * .7))}/* the .cust-box middle scrolls (css/10 line 577) */
+/* Screen settings and Section details: the space next to the header and footer lines is inside the scrolling part, so content scrolls right up to both lines */
+.scrim>.modal:is(.cust,.sd-modal):has(>.m-head):has(>.m-foot){gap:0}
+.scrim>.modal:is(.cust,.sd-modal):has(>.m-foot)>.m-head{margin-bottom:0}
+.scrim>.modal:has(>.m-head):has(>.m-foot)>:is(.cust-box,.md-sd):not(.m-head):not(.m-foot){padding-top:20px;padding-bottom:16px}
+.scrim>.modal.sd-modal:has(>.m-head):has(>.m-foot)>.banner:not(.m-head):not(.m-foot){flex:none;margin:0 0 16px}
+/* Section details: 20% shorter than its full height (813 → 650px at 1440×900); header and footer stay, the fields scroll */
+.scrim>.modal.sd-modal:has(>.m-head):has(>.m-foot){max-height:min(650px,calc((100vh - 48px) * .8))}

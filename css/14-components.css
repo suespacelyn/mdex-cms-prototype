@@ -1,0 +1,126 @@
+/* ===== Merged components (Component sheet "Merge" flags, 4 Dec 2026) =====
+   Loaded last so each duplicate renders as its one canonical component. */
+
+/* Segmented control = grey track (B). .seg, .st-seg and .seg-pills are one component.
+   Not segmented: .cust-langs (multi-select language toggles) and the page filter tabs (.pg .pg-l .seg.sm). */
+:is(.seg,.st-seg,.seg-pills):not(.cust-langs):not(.pg-l .seg){display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:8px;background:#f1f2f5;width:auto;align-self:flex-start;flex-wrap:nowrap}
+:is(.seg,.st-seg,.seg-pills):not(.cust-langs):not(.pg-l .seg) button{height:auto;padding:6px 12px;border:0;border-radius:6px;background:none;box-shadow:none;font:600 12.5px/17px var(--f-ui);color:#8c91a1;cursor:pointer}
+:is(.seg,.st-seg,.seg-pills):not(.cust-langs):not(.pg-l .seg) button:hover{color:#16191f}
+:is(.seg,.st-seg,.seg-pills):not(.cust-langs):not(.pg-l .seg) button.on{background:#fff;border:0;color:#16191f;box-shadow:0 1px 2px rgba(16,24,40,.08)}
+.seg.circ button{width:32px;height:32px;padding:0;border-radius:9999px;display:grid;place-items:center}
+
+/* Filter tab = .exs-f button (40px, teal when on). Pages (.chipf, .pg-l .seg) and Notifications (.nf-tab) use the same look. */
+:is(.exs-f button,.pg .chipf,.pg .pg-l .seg.sm button,.nf-tab){height:40px;padding:0 14px;border:1px solid var(--border);border-radius:8px;background:#fff;font:600 14px/20px var(--f-ui);color:var(--text-primary);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+:is(.exs-f button,.pg .chipf,.pg .pg-l .seg.sm button,.nf-tab).on{background:var(--primary-strong);border-color:var(--primary-strong);color:#fff}
+.nf-tab .nf-cnt{font-size:11px}
+
+/* Empty state, compact variant for cards (dashboard feed): same emptyState() component, less padding */
+.empty-st.sm{padding:40px 24px;gap:12px}.empty-st.sm .es-ico{width:64px;height:64px}.empty-st.sm .es-ico img{width:28px;height:28px}
+.empty-st.sm h3{font-size:16px;line-height:24px}.empty-st.sm p{font-size:14px;line-height:20px}
+
+/* Text styles merged into the type scale: Settings title = page title; Notification title = card title (14px semibold);
+   Notification meta = meta (12px) */
+.st-head h2{font:800 24px/32px var(--f-ui);color:var(--text-primary)}
+.nf-t{font:600 14px/20px var(--f-ui);color:var(--text-primary)}
+.nf-meta{font:400 12px/16px var(--f-ui);color:var(--text-muted)}
+
+/* ===== Language button (langDd) — CMS size =====
+   One compact 28px size for every language button outside a kiosk canvas: side panels, modal headers
+   (Add / Edit Exhibition, Section details, Media details), View Details. Kiosk canvases (.kl-k) keep canvas units. */
+.lang-dd.kl:not(.kl-k) .kl-btn{height:32px;gap:6px;padding:0 8px 0 10px;border:1px solid #fff;box-shadow:0 2px 6px rgba(2,6,24,.12)}/* Figma 4493:1667: white edge, no grey outline */
+.lang-dd.kl:not(.kl-k) .kl-sheet{border:1px solid #fff}
+.lang-dd.kl:not(.kl-k) .kl-g{width:16px;height:16px}
+.lang-dd.kl:not(.kl-k) .kl-t{font-size:13px}
+.lang-dd.kl:not(.kl-k) .kl-c{width:14px;height:14px}
+.lang-dd.kl:not(.kl-k) .kl-sheet{top:calc(100% + 6px);gap:2px;padding:6px;border-radius:10px}
+.lang-dd.kl:not(.kl-k) .kl-opt{min-width:96px;height:36px;padding:0 12px;border-radius:7px;font-size:13px}
+.kl-sheet .kl-hr{width:100%;border:0;border-top:1px solid var(--border-subtle,#e2e8f0);margin:2px 0}
+.kl-opt.kl-add{color:var(--brand-base);font-weight:600}
+
+/* ===== Dropdown field (ddField) — .fss button + .fsd list, the one dropdown style =====
+   40px white field, 6px corners, value left, chevron right; list = white card, 8px corners, soft shadow,
+   selected = slate fill + bold teal text (no tick). Lists in modals float (js/33). */
+.dd-w{position:relative;min-width:0}
+.dd-w>.dd-btn{width:100%;height:40px;justify-content:space-between;gap:8px;padding:0 12px;border:1px solid var(--border-base,#e2e8f0);border-radius:6px;background:#fff;cursor:pointer;font:500 14px/20px var(--f-ui);color:var(--text-primary);text-align:left}
+.dd-w>.dd-btn .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:inherit}
+.dd-w>.dd-btn img{flex:none;width:16px;height:16px;transition:transform .15s}
+.dd-w>.dd-btn.open{border-color:var(--border-focus)}.dd-w>.dd-btn.open img{transform:rotate(180deg)}
+.dd-w>.dd-btn:hover{background:var(--surface-page,#f8fafc)}
+.dd-w>.dd-btn:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px}
+.dd-w>.dd-list{top:calc(100% + 4px);left:0;right:auto;width:100%;min-width:max-content;height:auto;max-height:260px;padding:4px;z-index:40;box-sizing:border-box}
+.dd-w>.dd-list button{white-space:nowrap;text-align:left;justify-content:flex-start}
+
+/* ===== Copy field (copyField) — read-only value + Copy button. Screen settings › Published URL ===== */
+.cf-urlc{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cpy-f{display:flex;align-items:center;gap:8px;min-width:0}
+.cpy-f .cpy-in{flex:1;min-width:0;width:auto;background:var(--surface-muted,#f1f5f9);color:var(--text-secondary,#45556c);cursor:text;text-overflow:ellipsis}
+.cpy-f .cpy-in:focus{outline:none;border-color:var(--border-focus)}
+.cpy-f .cpy-btn{flex:none;display:inline-flex;align-items:center;gap:6px}
+.cpy-f .cpy-btn img{width:16px;height:16px}
+.cf-hint{font:400 12px/16px var(--f-ui);color:var(--text-muted)}
+
+/* ===== Language tags (langTags) — teal-tint tags + "＋ Add language" (shared dropdown list) ===== */
+.lang-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lang-tag{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:999px;background:var(--brand-subtle,#e7f2f4);color:var(--brand-subtle-text,#226672);font:600 13px/18px var(--f-ui);box-sizing:border-box}
+.lang-tag:has(.lt-x){padding-right:6px}
+.lang-tag .lt-x{display:grid;place-items:center;width:20px;height:20px;padding:0;border:0;border-radius:999px;background:none;cursor:pointer}
+.lang-tag .lt-x img{width:12px;height:12px}
+.lang-tag .lt-x:hover{background:rgba(34,102,114,.12)}
+.lt-add{height:32px;padding:0 12px;border:1px dashed var(--border-strong,#cad5e2);border-radius:999px;background:#fff;color:var(--brand-base);font:600 13px/18px var(--f-ui);cursor:pointer;white-space:nowrap}
+.lt-add:hover{background:var(--surface-page,#f8fafc)}
+.lt-add[aria-expanded="true"]{border-style:solid;border-color:var(--border-focus)}
+.lt-add-w>.dd-list{width:auto;min-width:180px}
+.fgrp>.cpy-f{width:100%}
+
+/* Exhibition logo off (no logo uploaded): locked switch + placement, empty logo card */
+.swt:has(input:disabled){opacity:.5;cursor:not-allowed}.swt input:disabled{cursor:not-allowed}
+.lp-seg button:disabled{opacity:.45;cursor:not-allowed}
+.logo-card.none .lc-img img{width:20px;height:20px;max-width:none;opacity:.5}
+
+/* ===== Text for review (js/35, test) — Excel preview modal ===== */
+.txx-entry .txx-row{display:flex;align-items:center;gap:16px;padding:12px 14px;border:1px solid var(--border-base);border-radius:8px}
+.txx-entry .txx-row p{flex:1;margin:0;font:400 13px/18px var(--f-ui);color:var(--text-secondary)}
+.txx-entry .txx-row .btn{flex:none}
+.scrim>.modal.txx-modal{width:min(1200px,calc(100vw - 48px));height:min(820px,calc(100vh - 48px));max-height:none}
+.txx-book{flex:1;min-height:0;display:flex;flex-direction:column;border:1px solid var(--border-base);border-radius:10px;overflow:hidden;background:#fff}
+.txx-file{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border-base);background:var(--surface-page);font:600 13px/18px var(--f-ui);color:var(--text-primary)}
+.txx-file img{width:16px;height:16px}.txx-meta{margin-left:auto;font-weight:400;color:var(--text-muted)}
+.txx-sheet{flex:1;min-height:0;overflow:auto}
+.txx-tabs.mt-tl{padding:0 14px 8px}
+.txx-tbl{width:100%;border-collapse:collapse;font:400 13px/18px var(--f-ui);color:var(--text-primary)}
+.txx-tbl th{position:sticky;top:0;z-index:1;background:#226672;color:#fff;font-weight:700;text-align:left;padding:8px 10px;white-space:nowrap}
+.txx-tbl td{padding:8px 10px;border:1px solid var(--border-base);vertical-align:top;min-width:90px}
+.txx-tbl td.tx-id{font:500 11px/16px ui-monospace,Menlo,monospace;color:var(--text-muted);white-space:nowrap;min-width:0}
+.txx-tbl td.tx-it{font-weight:600;background:var(--surface-page);min-width:140px}
+.txx-tbl td.tx-f{color:var(--text-secondary);white-space:nowrap;min-width:0}
+.txx-tbl td.tx-n,.txx-tbl th.tx-n{text-align:right;min-width:0;color:var(--text-muted)}
+.txx-tbl td.tx-rv{min-width:160px;background:#fffdf5}
+.txx-tbl td.tx-sh{width:180px;background:var(--surface-page)}
+.txx-tbl td[lang=zh]{font-family:"Noto Sans SC",var(--f-ui)}
+.txx-snap{display:grid;place-items:center;width:168px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--surface-muted);font-size:11px;color:var(--text-muted)}
+.txx-snap img{width:100%;height:100%;object-fit:cover;display:block}
+.txx-snap.ld{background:linear-gradient(90deg,var(--surface-muted) 0%,#e9eef4 50%,var(--surface-muted) 100%);background-size:200% 100%;animation:txxShim 1.2s linear infinite}
+@keyframes txxShim{to{background-position:-200% 0}}
+.txx-empty{color:var(--text-subtle,#90a1b9);font-style:italic}
+.txx-readme{padding:24px 28px;max-width:720px;font:400 14px/20px var(--f-ui)}
+.txx-readme dl{display:grid;grid-template-columns:140px 1fr;gap:8px 16px;margin:0 0 20px}.txx-readme dt{color:var(--text-muted)}.txx-readme dd{margin:0;font-weight:600}
+.txx-readme h4{margin:0 0 8px;font:700 15px/22px var(--f-ui)}.txx-readme ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.txx-shot{position:fixed;left:-12000px;top:0;width:960px;pointer-events:none;container-type:inline-size}
+.tcm-pop .cm-opt:disabled{opacity:.45;cursor:not-allowed;background:none}
+
+/* ---------- Cancel button: ONE look everywhere (modals, side panels, pop-ups), with its hover and press states ----------
+   Use class="btn cancel" for Cancel, and for the Back / Close / Discard changes button in the same spot. Buttons beside it match its height. */
+.btn.cancel{height:40px;padding:8px 16px;border:1px solid var(--border);background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.05);color:var(--fg-strong);font-size:14px;line-height:20px;font-weight:700;transition:background .15s,border-color .15s}
+.btn.cancel:hover{background:var(--slate-100);border-color:var(--slate-300)}
+.btn.cancel:active{background:var(--slate-200)}
+.btn.cancel~.btn,.btn:has(~.btn.cancel){height:40px;font-weight:700}
+
+/* Long dropdown: --dd-max options in view, the rest scroll. .dd-foot stays under them (Add category) */
+.dd-w>.dd-list .dd-scroll{max-height:calc(var(--dd-max) * 33px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--slate-300) transparent}
+.dd-w>.dd-list .dd-scroll button{height:33px}
+.dd-w>.dd-list:has(.dd-scroll){max-height:none}
+.dd-foot{margin-top:4px;padding-top:4px;border-top:1px solid var(--border-subtle,#e2e8f0)}
+.dd-w>.dd-list .dd-add{color:var(--primary-strong);font-weight:600}
+.dd-new{display:flex;gap:8px;padding:8px 4px 4px}
+.dd-new .inp{flex:1;min-width:0}
+.dd-w>.dd-list .dd-new .btn{width:auto;flex:none;height:38px;padding:0 14px;justify-content:center;border-radius:6px;background:var(--primary-strong);color:#fff}

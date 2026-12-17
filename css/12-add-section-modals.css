@@ -1,0 +1,145 @@
+/* Add Section modals (Figma 9937:66375 Name Your Section Template, 9938:66352 Add Media) */
+.as-m.as2.s2,.as-m.as2.s3{width:min(702px,100%)}
+.as2-h{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 28px;border-bottom:1px solid #e8eaef;background:#fff}
+.as2-prog{gap:8px}
+.as2-st{display:flex;align-items:center;gap:8px;font:600 14px/normal var(--f-ui);color:#90a1b9;white-space:nowrap}
+.as2-n{width:22px;height:22px;border-radius:999px;background:#e2e8f0;color:#90a1b9;display:grid;place-items:center;font:700 11px/normal var(--f-ui);flex:none}
+.as2-n img{width:14px;height:14px}
+.as2-st.cur{color:#020618;font-weight:700}.as2-st.cur .as2-n{background:#3a94a4;color:#f8fafc}
+.as2-st.done{color:#8fbfc8}.as2-st.done .as2-n{background:#c4dfe4}
+.as2-dash{width:16px;height:2px;border-radius:999px;background:#7fb2bc;flex:none;list-style:none}
+.as2-x{width:40px;height:40px;border-radius:8px;background:#f1f5f9}.as2-x img{width:20px;height:20px}
+/* step: Name Your Section Template */
+.as2-b2{gap:10px;padding:20px 28px 24px}
+.as2-hd{display:flex;flex-direction:column;gap:4px;padding-bottom:10px}
+.as2-hrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.as2-hrow h3{margin:0;font:700 15px/22px var(--f-ui);color:#020618}
+.as2-hd p{margin:0;font:400 13px/18px var(--f-ui);color:#8c9199}
+.as2-tag{display:inline-flex;align-items:center;gap:8px;padding:4px 6px;border:1px solid var(--bd);border-radius:999px;background:var(--bg);color:var(--c);font:600 12px/16px var(--f-ui);white-space:nowrap;flex:none}
+.as2-tag img{width:14px;height:14px}
+.as2-b2 .as-in{height:40px;border-color:#cad5e2;border-radius:6px}
+/* footer */
+.as2-foot{min-height:0;padding:18px 28px;border-top:1px solid #e8ebf0}
+.as2-btn{height:40px;min-width:80px;padding:0 16px;border-radius:8px;border:1px solid transparent;font:700 14px/20px var(--f-ui);cursor:pointer;white-space:nowrap}
+/* same look and states as .btn.cancel */
+.as2-btn.sec{background:#fff;border-color:var(--border);color:var(--fg-strong);box-shadow:0 1px 1px rgba(0,0,0,.05);transition:background .15s,border-color .15s}.as2-btn.sec:hover{background:var(--slate-100);border-color:var(--slate-300)}.as2-btn.sec:active{background:var(--slate-200)}
+.as2-btn.pri{background:#3a94a4;border-color:#3a94a4;color:#f8fafc}.as2-btn.pri:hover{background:#327f8d}
+.as2-btn.pri:disabled{opacity:.45;cursor:not-allowed}
+.as2-btn.ghost{background:none;color:#62748e}.as2-btn.ghost:hover{background:#f1f5f9}
+/* step: Add Media */
+.as2-b3{grid-template-columns:minmax(0,1fr) 270px}
+.as2-b3 .as-l{padding:16px 20px 20px 28px;gap:12px}
+.as2-b3 .as-tabs button{padding:7px 0}
+.as2-drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;border:1.5px dashed #3a94a4;border-radius:16px;background:#f1f5f9;text-align:center;transition:background .15s}
+.as2-drop.over,.as2-drop:hover{background:#e7f1f3}
+.as2-up{width:48px;height:48px;border-radius:999px;background:#fff;display:grid;place-items:center}.as2-up img{width:24px;height:24px}
+.as2-dc{display:flex;flex-direction:column;align-items:center;font:500 12px/normal var(--f-ui)}
+.as2-dc b{font-weight:500;color:#226672}.as2-dc small{font-size:11px;color:#62748e}
+.as2-q{padding:0 11px;border-color:#e2e8f0;background:#f8fafc}.as2-q img{opacity:1}
+.as2-q input::placeholder{color:#90a1b9}
+.as2-cb{appearance:none;-webkit-appearance:none;margin:0;width:15px;height:15px;flex:none;border:1px solid #90a1b9;border-radius:3px;background:#fff center/11px no-repeat;cursor:pointer}
+.as2-cb:checked{background-color:#3a94a4;border-color:#3a94a4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.as2-cb:disabled{opacity:.5;cursor:default}
+.as2-cb:focus-visible{outline:2px solid #3a94a4;outline-offset:2px}
+.as2-all .as2-cb{width:13px;height:13px;border-radius:2.6px;background-size:9px}
+.as2-list{gap:6px}
+.as2-row{display:flex;align-items:center;gap:12px;height:58px;padding:0 11px 0 15px;border-radius:8px;cursor:pointer}
+.as2-row:hover{background:#f8fafc}.as2-row.on{background:#f1f5f9}
+.as2-tile{display:grid;place-items:center;flex:none;padding:6.4px;border:.8px solid #f6cfff;border-radius:6.4px;background:#fdf4ff;box-sizing:border-box;width:32px;height:32px;overflow:hidden}
+.as2-tile img{width:19.2px;height:19.2px}
+.as2-tile.k-audio{background:#fff7ed;border-color:#fed7aa}.as2-tile.k-audio img{width:14px;height:14px}
+.as2-tile.k-image{background:#eff6ff;border-color:#bfdbfe}.as2-tile.k-image img{width:14px;height:14px}
+.as2-tile.as2-ph{position:relative;padding:0}.as2-tile.as2-ph img{width:100%;height:100%;object-fit:cover}
+.as2-rt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:20px;overflow:hidden}
+.as2-rt b,.as2-rt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.as2-rt b{font:600 13px/20px var(--f-ui);color:#020618}.as2-rt small{font:400 11px/20px var(--f-ui);color:#62748e}
+.as2-src{flex:none;display:flex;align-items:center;height:24px;padding:0 6px;border-radius:4px;background:#f1f5f9;font:600 10px/20px var(--f-ui);color:#314158}
+.as2-r{padding:20px 28px 20px 17px;gap:12px;border-left:1px solid #e8ebf0}
+.as2-rhd{display:flex;flex-direction:column;gap:8px}
+.as2-rh{display:flex;align-items:center;gap:8px}.as2-rh b{font:700 13px/20px var(--f-ui);color:#020618}
+.as2-cnt{padding:0 6px;border-radius:999px;background:#e2e8f0;font:600 12px/16px var(--f-ui);color:#314158}
+.as2-rhd p{margin:0;font:400 11px/20px var(--f-ui);color:#62748e}
+.as2-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px 20px;text-align:center}
+.as2-eic{width:47px;height:47px;border-radius:999px;background:#eaf4f5;display:grid;place-items:center}.as2-eic img{width:28px;height:28px}
+.as2-empty b{font:700 12px/20px var(--f-ui);color:#020618;margin-bottom:-8px}
+.as2-empty p{margin:0;max-width:180px;font:400 11px/15px var(--f-ui);color:#62748e}
+.as2-selL li[data-asord]{gap:8px}.as2-selL .as2-tile{width:26px;height:26px;padding:3px}.as2-selL .as2-tile img{width:14px;height:14px}.as2-selL .as2-tile.as2-ph{padding:0}.as2-selL .as2-tile.as2-ph img{width:100%;height:100%}
+@media (max-width:760px){.as2-b3{grid-template-columns:1fr}.as2-r{border-left:0;border-top:1px solid #e8ebf0;padding:16px 20px}.as2-st:not(.cur){font-size:0;gap:0}}
+.as2-catdd .as2-catb{height:28px;min-height:28px;min-width:120px;padding:0 8px 0 10px;border:1px solid #e2e8f0;border-radius:6px;font:600 12px/16px var(--f-ui);color:#314158}
+.as2-catdd .as2-catb .v{font:inherit}.as2-catdd .as2-catb img{width:14px;height:14px}
+.as2-catdd .as2-catb:hover{background:#f8fafc}.as2-catdd .as2-catb.set{color:#020618}
+.as2-catl{min-width:180px;max-height:220px;z-index:20}.as2-catl button{font-size:13px}
+/* Category dropdown sits in the type-chip row: undo the chip button style, list floats above the modal */
+.as2-b3 .as-kf{flex-wrap:nowrap}
+.as-kf .as2-catb{justify-content:space-between;text-align:left;min-width:100px;max-width:116px;background:#fff}
+.as-kf .as2-catb .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.as-kf .as2-catl{position:fixed;top:0;left:0;width:auto;height:auto}
+.as-kf .as2-catl button{height:auto;border:0;border-radius:4px;background:none;padding:7px 10px 7px 12px;font:500 13px/normal var(--f-ui);color:var(--text-primary);gap:12px;white-space:nowrap}
+.as-kf .as2-catl button:hover{background:var(--slate-100)}
+.as-kf .as2-catl button.on{background:var(--slate-100);font-weight:600;color:var(--primary-strong)}
+.as2-b3 .as-fr{flex-wrap:wrap;row-gap:8px}.as2-b3 .as2-all{margin-left:auto}
+/* Add Media keeps one fixed size: the file list and the Selected Media panel scroll inside it,
+   so picking files, switching filters or tabs never resizes the modal */
+.as-m.as2.s3:not(:has(.as-drop.big)):not(:has(.as-mapf)){height:min(648px,calc(100vh - 32px))}
+.as-m.as2.s3 .as-body{overflow:hidden;display:flex;flex-direction:column}
+.as-m.as2.s3 .as2-b3{flex:1;min-height:0;height:100%}
+.as2-b3 .as-l{min-height:0;overflow:hidden}
+.as2-b3 .as2-list{flex:1;min-height:0;overflow-y:auto;margin-right:-8px;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--slate-300) transparent}
+.as2-b3 .as-l>:not(.as2-list){flex:none}
+.as2-r{min-height:0;overflow:hidden}
+.as2-r .as2-selL{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--slate-300) transparent}
+@media (max-width:760px){.as-m.as2.s3:not(:has(.as-drop.big)):not(:has(.as-mapf)){height:calc(100vh - 32px)}.as2-b3{grid-template-rows:minmax(0,1fr) minmax(0,40%)}}
+/* dropzone upload states */
+.as2-drop.up-loading,.as2-drop.up-done{min-height:121px;box-sizing:border-box;cursor:default}
+.as2-drop.up-done{border-style:solid;border-color:#3a94a4;background:#eaf4f5}
+.as2-spin{width:48px;height:48px;border-radius:999px;background:#fff;display:grid;place-items:center}
+.as2-spin img{width:24px;height:24px;animation:as2spin .9s linear infinite}
+@keyframes as2spin{to{transform:rotate(360deg)}}
+.as2-ok{width:48px;height:48px;border-radius:999px;background:#3a94a4;display:grid;place-items:center;animation:as2pop .38s cubic-bezier(.34,1.56,.64,1)}
+@keyframes as2pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.as2-dc.as2-upt b{font:600 13px/normal var(--f-ui);color:#020618}.as2-dc.as2-upt small{font:500 11px/normal var(--f-ui);color:#62748e;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.as2-drop.up-done .as2-dc.as2-upt b{color:#226672}
+.as2-row.new{animation:as2new 1.6s ease-out}
+@keyframes as2new{0%,35%{background:#d4e5e9}100%{background:#f1f5f9}}
+@media (prefers-reduced-motion:reduce){.as2-spin img,.as2-ok,.as2-row.new{animation:none}}
+/* row delete (bin) replaces the Library tag */
+.as2-del{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:none;color:#62748e;cursor:pointer;opacity:.75;transition:background .15s,opacity .15s}
+.as2-del img{width:18px;height:18px}
+.as2-row:hover .as2-del,.as2-del:focus-visible{opacity:1}.as2-del:hover{background:#e2e8f0}
+.as2-dscrim{z-index:1200}
+/* each media row sits on a faint grey fill so rows read as separate items; selected = light teal fill */
+.as2-row{background:#f8fafc}
+.as2-row:hover{background:#f1f5f9}
+.as2-row.on{background:#eaf4f5}
+@keyframes as2new{0%,35%{background:#d4e5e9}100%{background:#eaf4f5}}
+/* Selected Media drag & reorder */
+.as2-selL li[data-asord]{position:relative;touch-action:none;cursor:grab;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .18s,background .18s;will-change:transform}
+.as2-selL li[data-asord]:focus-visible{outline:none;border-color:#3a94a4}
+.as2-selL li[data-asord] *{user-select:none;-webkit-user-drag:none}
+.as2-selL{overflow-x:hidden}
+/* template tag icon always takes the tag's text colour (mask, so any icon file works) */
+.as2-tag-i{flex:none;width:14px;height:14px;background:currentColor;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.as2-stb{display:flex;align-items:center;gap:8px;margin:-4px -6px;padding:4px 6px;border:0;border-radius:6px;background:none;font:inherit;color:inherit;cursor:pointer;transition:background .15s,color .15s}
+.as2-stb:hover{background:#eaf4f5;color:#3a94a4}
+.as2-stb:focus-visible{outline:none;box-shadow:inset 0 0 0 1px #3a94a4}
+/* room inside the scroll area so a lifted item's outline, scale and shadow are never clipped;
+   negative margins keep the items in the same place */
+.as2-r .as2-selL{padding:6px 14px 22px;margin:-6px -14px -22px}
+/* success tick animation */
+.as2-okc{animation:as2okpop .45s cubic-bezier(.34,1.56,.64,1) both,as2okring .9s .3s ease-out both}
+.as2-tick{stroke-dasharray:1;stroke-dashoffset:1;animation:as2tick .42s .28s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes as2okpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes as2okring{from{box-shadow:0 0 0 0 rgba(58,148,164,.35)}to{box-shadow:0 0 0 14px rgba(58,148,164,0)}}
+@keyframes as2tick{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.as2-okc{animation:none}.as2-tick{animation:none;stroke-dashoffset:0}}
+/* success step: one action (Open Section Editor), close with the × at the top right */
+.as-m.as2.sdone{position:relative}
+.as2-okx{position:absolute;top:16px;right:16px;z-index:1}
+.as2-foot.c{justify-content:center}
+.as2-okgo{margin-top:10px}
+.as-m.as2.sdone .as-ok{padding-bottom:28px}
+/* "Open Section Editor" pulses gently once the tick has drawn, to prompt the next step */
+.as2-okgo{animation:as2go 2s 1.1s ease-out infinite}
+.as2-okgo:hover,.as2-okgo:focus-visible{animation:none}
+@keyframes as2go{0%{box-shadow:0 0 0 0 rgba(58,148,164,.45)}70%,100%{box-shadow:0 0 0 12px rgba(58,148,164,0)}}
+@media (prefers-reduced-motion:reduce){.as2-okgo{animation:none}}

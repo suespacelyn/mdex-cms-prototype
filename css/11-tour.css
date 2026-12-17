@@ -1,0 +1,44 @@
+/* Guided tour coach marks (js/22-tour.js). Sits above everything, including the ⚙ menu. */
+#tour.on{position:fixed;inset:0;z-index:10000;pointer-events:none;font-family:var(--f-ui)}
+/* spotlight: one cut-out in a soft dim layer, no outline ring */
+.tour-hole{position:fixed;box-shadow:0 0 0 200vmax rgba(2,6,24,.46);transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease}
+.tour-dim{position:fixed;inset:0;background:rgba(2,6,24,.46);pointer-events:auto}
+/* tap hint on the target */
+.tour-pulse{position:fixed;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--brand-base);opacity:.9}
+.tour-pulse::after{content:"";position:absolute;inset:-9px;border-radius:50%;background:var(--brand-base);opacity:.35;animation:tourPulse 1.4s ease-out infinite}
+@keyframes tourPulse{from{transform:scale(.4);opacity:.45}to{transform:scale(1.6);opacity:0}}
+/* speech bubble */
+.tour-bub{position:fixed;width:320px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:16px 16px 14px;background:#fff;border-radius:14px;box-shadow:0 12px 32px rgba(2,6,24,.18),0 2px 6px rgba(2,6,24,.08);pointer-events:auto;animation:tourIn .22s ease;color:var(--text-primary)}
+@keyframes tourIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.tour-tail{position:absolute;width:14px;height:14px;background:#fff;border-radius:3px;transform:rotate(45deg);margin:-7px 0 0 -7px}
+.tour-bub[data-side="bottom"] .tour-tail{top:0!important}
+.tour-bub[data-side="top"] .tour-tail{top:100%!important}
+.tour-bub[data-side="right"] .tour-tail{left:0!important}
+.tour-bub[data-side="left"] .tour-tail{left:100%!important}
+.tour-bh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.tour-tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:#e6f3f5;color:#2d7886;font:700 11.5px/1 var(--f-ui)}
+.tour-x{display:grid;place-items:center;width:26px;height:26px;margin:-4px -6px 0 0;border:0;border-radius:8px;background:none;cursor:pointer}
+.tour-x:hover{background:#f1f5f9}
+.tour-bub h3{margin:0 0 4px;font:700 15.5px/21px var(--f-ui)}
+.tour-bub p{margin:0;font-size:13.5px;line-height:20px;color:var(--text-secondary)}
+.tour-link{margin-top:10px;padding:0;border:0;background:none;color:var(--brand-base);font:700 13px/18px var(--f-ui);cursor:pointer;text-align:left}
+.tour-link:hover{text-decoration:underline}
+.tour-bf{display:flex;align-items:center;gap:10px;margin-top:14px}
+.tour-prog{flex:1;height:4px;border-radius:999px;background:#e2e8f0;overflow:hidden}
+.tour-prog i{display:block;height:100%;border-radius:inherit;background:var(--brand-base);transition:width .3s ease}
+.tour-n{font:700 12px/1 var(--f-ui);color:var(--brand-base);font-variant-numeric:tabular-nums}
+.tour-bf .btn.sm{height:30px;padding:0 12px}
+.tour-bf .btn[disabled]{opacity:.45;cursor:not-allowed}
+.tour-wait{display:inline-flex;align-items:center;gap:4px;font:600 12px/16px var(--f-ui);color:var(--text-muted);white-space:nowrap}
+/* welcome and finish cards */
+.tour-card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:440px;max-width:calc(100vw - 32px);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(2,6,24,.25);pointer-events:auto;animation:tourIn .25s ease}
+.tour-art{display:flex;align-items:center;justify-content:center;gap:8px;min-height:120px;padding:20px;background:linear-gradient(135deg,#e6f3f5,#f4efff);flex-wrap:wrap}
+.ta-step{display:flex;flex-direction:column;align-items:center;gap:6px;width:96px;padding:12px 8px;border-radius:12px;background:#fff;font:600 12px/16px var(--f-ui);color:var(--text-secondary);text-align:center;box-shadow:0 2px 6px rgba(2,6,24,.06)}
+.ta-step b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand-base);color:#fff;font-size:12px}
+.ta-arr{color:var(--text-muted);font-size:18px}
+.ta-ok{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--brand-base)}
+.tour-cb{padding:20px 22px 20px}
+.tour-cb h2{margin:10px 0 6px;font:800 20px/26px var(--f-ui)}
+.tour-cb p{margin:0;font-size:14px;line-height:21px;color:var(--text-secondary)}
+.tour-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media (prefers-reduced-motion:reduce){.tour-bub,.tour-card{animation:none}.tour-pulse::after{animation:none}.tour-hole{transition:none}}

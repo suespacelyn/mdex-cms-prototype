@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="54" height="44" viewBox="0 0 54 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Switch">
+<path d="M10 12C10 5.37258 15.3726 0 22 0H42C48.6274 0 54 5.37258 54 12V12C54 18.6274 48.6274 24 42 24H22C15.3726 24 10 18.6274 10 12V12Z" fill="#E2E8F0"/>
+<g id="thumb" filter="url(#filter0_dd_9370_70597)">
+<circle cx="22" cy="12" r="10" fill="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_dd_9370_70597" x="0" y="0" width="44" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="2" operator="erode" in="SourceAlpha" result="effect1_dropShadow_9370_70597"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="3"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_9370_70597"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="3" operator="erode" in="SourceAlpha" result="effect2_dropShadow_9370_70597"/>
+<feOffset dy="10"/>
+<feGaussianBlur stdDeviation="7.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_9370_70597" result="effect2_dropShadow_9370_70597"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_9370_70597" result="shape"/>
+</filter>
+</defs>
+</svg>

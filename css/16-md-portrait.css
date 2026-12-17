@@ -1,0 +1,21 @@
+/* Moving Display, Portrait (Figma 4027:93708, 1080 × 1920). js/37-md-portrait.js adds .portrait.
+   The screen is 601.875u wide × 1070u tall: same --u as landscape, so text, logo and top bar keep their size. */
+.kscene.md-k.portrait{aspect-ratio:601.875/1070;--u:calc(100cqw / 601.875)}
+/* canvas: 9:16, as tall as the window allows, centred */
+.canvas>.md-stage.portrait{width:calc(min(100%, (100vh - 300px) * 601.875 / 1070) * var(--gz,1))!important;max-width:none;align-self:center}
+/* full preview (P) */
+.md-full:has(.kscene.portrait){--W:min(100vw,calc((100vh - 170px) * 601.875 / 1070))}
+.pv.md-full .kscene.md-k.portrait{width:var(--W);height:auto;max-height:none}
+.md-full:has(.kscene.portrait) .fv-prog{top:calc(50% + var(--W) * 1070 / 601.875 / 2 + 18px)}
+/* Standard media + loop landing (Figma Video 4027:93873): media covers the screen, Media Scrim over the bottom 1080 of 1920,
+   caption centred, 685 of 1080 wide, 88px from the bottom */
+.md-k.portrait .md-scrim{height:56.25%;background:linear-gradient(180deg,rgba(10,13,18,0) 63.35%,rgba(10,13,18,.92) 99.9%)}
+.md-k.portrait .md-cap:not(.transition){left:18.29%;right:18.29%;width:auto;bottom:4.58%;transform:none}
+/* Landing page with a Get Started button (Figma Landing Page 4027:93811): button 1263 of 1920 from the top */
+.md-k.portrait .md-cta{top:65.78%}
+/* Transition (Figma Video 4027:93831): the frame keeps its gap but takes the portrait shape */
+.md-k.portrait .md-tfr{--g:calc((1 - var(--fk)) * 100cqw / 2);height:calc(100cqw * 1070 / 601.875 - 2 * var(--g));--u:calc((100cqw - 2 * var(--g)) / 601.875)}
+/* title block: 131px from the left, 810 of 1080 wide, bottom 146px up */
+.md-k.portrait .md-tfr .md-cap.transition{left:12.13%;right:auto;width:75%;bottom:7.6%;transform:none}
+.md-k.portrait .md-tfr .md-cap.transition.al-center{left:50%;transform:translateX(-50%)}
+.md-k.portrait .md-tfr .md-cap.transition.al-right{left:auto;right:12.13%}

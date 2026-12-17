@@ -1,0 +1,926 @@
+/* Add Section: header dropdown + 3-step modal (Figma "Add New Section Modal", "Add Section Dropdown") */
+/* dropdown under "+ Add Section" */
+.as-dd{position:fixed;z-index:44;width:360px;background:#fff;border:1px solid var(--border-base);border-radius:12px;box-shadow:0 10px 30px -6px rgba(2,6,24,.18);display:flex;flex-direction:column;animation:popin .14s ease-out}
+.as-dd-h{display:flex;flex-direction:column;gap:2px;padding:14px 16px 10px}.as-dd-h b{font-size:14px;color:var(--text-primary)}.as-dd-h span{font-size:12px;color:var(--text-muted)}
+.as-dd-l{display:flex;flex-direction:column;gap:6px;padding:0 8px 10px}
+.as-dd-o{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border-base);border-radius:8px;background:#fff;text-align:left;cursor:pointer;font:inherit}
+.as-dd-o:hover{background:var(--surface-page)}
+.as-dd-o.on{border-color:var(--brand-base);background:#eaf4f5}
+.as-dd-o>span:last-child{display:flex;flex-direction:column;min-width:0}.as-dd-o b{font-size:13px;line-height:18px;color:var(--text-primary)}.as-dd-o small{font-size:11px;line-height:15px;color:var(--text-muted)}
+.as-dd-f{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-top:1px solid var(--border-base)}
+.as-ico{width:30px;height:30px;border-radius:6px;background:#f8fafc;box-shadow:inset 0 0 0 1px var(--border-subtle);display:grid;place-items:center;flex:none}.as-ico img{width:18px;height:18px}
+/* modal */
+.as-m{background:#fff;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.25);width:min(880px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden;animation:popin .16s ease-out}
+.as-m.s1{width:min(1100px,100%)}.as-m.sdone{width:min(610px,100%)}
+.as-h{display:flex;align-items:center;gap:14px;padding:22px 28px;border-bottom:1px solid #e8ebf0}
+.as-prog{flex:1;display:flex;align-items:center;gap:8px;list-style:none;margin:0;padding:0;min-width:0;overflow:hidden}
+.as-st{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#90a1b9;white-space:nowrap}
+.as-n{width:22px;height:22px;border-radius:999px;background:var(--border-base);color:#90a1b9;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.as-st.cur{color:var(--text-primary);font-weight:700}.as-st.cur .as-n{background:var(--brand-base);color:#fff}
+.as-st.done{color:#7fb2bc}.as-st.done .as-n{background:#d4e5e9;color:var(--brand-base)}
+.as-dash{width:16px;height:2px;border-radius:999px;background:#7fb2bc;flex:none}
+.as-body{flex:1;overflow:auto;min-height:0}
+.as-b{display:flex;flex-direction:column;gap:20px;padding:24px 28px}
+.as-t{display:flex;flex-direction:column;gap:4px}.as-t h3{margin:0;font:700 18px/28px var(--f-ui);color:#0a0d12}.as-t p{margin:0;font-size:14px;line-height:20px;color:#8c9199}
+.as-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:76px;padding:16px 28px;border-top:1px solid #e8ebf0;box-sizing:border-box}.as-foot .sp{flex:1}
+.as-foot .btn.ghost{color:var(--text-muted)}
+/* step 1: template cards */
+.as-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.as-card{display:flex;flex-direction:column;gap:12px;padding:15.4px;border:.6px solid var(--border-base);border-radius:var(--card-radius);background:#fff;box-shadow:0 .6px 1.8px rgba(0,0,0,.04);text-align:left;cursor:pointer;font:inherit;transition:border-color .15s,background .15s}
+.as-card:hover{background:var(--surface-page)}
+.as-card.on{border-color:var(--brand-base);box-shadow:0 0 0 1px var(--brand-base)}
+.as-cn{display:flex;align-items:center;gap:4px}.as-card .as-ico{box-shadow:none}.as-card .as-art{border-radius:var(--card-media-radius)}.as-cn b{font-size:14px;line-height:20px;color:var(--text-primary)}
+.as-card small{margin-top:-4px;font-size:10px;line-height:14px;color:var(--text-muted)}/* Figma Section/Cards 9455:63662: 8px under the title, 10/14 text */
+.as-art{height:132px;border-radius:7.2px;background:#d4e5e9;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.as-art.a-md{gap:10.8px;padding:19.2px 12px}.as-art.a-md i{flex:1;height:80px;border-radius:9.6px;background:#fff;display:grid;place-items:center}.as-art.a-md i.on{background:var(--brand-base)}
+.as-art.a-md b{width:24.24px;height:18.02px;background:var(--brand-base);transform:translateX(2.45px) rotate(90deg);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024.2413%2018.023%27%3E%3Cpath%20d=%27M10.1866%200.978871C11.1457%20-0.32629%2013.0956%20-0.32629%2014.0547%200.978871L23.771%2014.2018C24.9357%2015.7868%2023.8039%2018.023%2021.837%2018.023H2.40431C0.437409%2018.023%20-0.694377%2015.7868%200.470296%2014.2018L10.1866%200.978871Z%27/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024.2413%2018.023%27%3E%3Cpath%20d=%27M10.1866%200.978871C11.1457%20-0.32629%2013.0956%20-0.32629%2014.0547%200.978871L23.771%2014.2018C24.9357%2015.7868%2023.8039%2018.023%2021.837%2018.023H2.40431C0.437409%2018.023%20-0.694377%2015.7868%200.470296%2014.2018L10.1866%200.978871Z%27/%3E%3C/svg%3E") center/100% 100% no-repeat}.as-art.a-md i.on b{background:#fff}
+.as-art.a-th{gap:10px}.as-tg{display:grid;grid-template-columns:36px 36px;gap:6px}.as-tg i{width:36px;height:36px;border-radius:4.8px;background:#fff}.as-tg i.on{background:#48a0b1}
+.as-rv{display:flex;flex-direction:column;gap:6px;padding:8px 8px 10px;background:#fff;border-radius:6px}.as-rv i{width:76px;height:52px;border-radius:4.8px;background:#48a0b1}.as-rv s{width:76px;height:6px;border-radius:3px;background:#d4e5e9}.as-rv s.sh{width:52px}
+.as-art.a-cw{display:grid;align-items:stretch;justify-content:center;grid-template-columns:repeat(4,34.05px);grid-template-rows:repeat(3,1fr);gap:4.8px 9.6px;padding:12px 0}.as-art.a-cw i{box-sizing:border-box;border-radius:4.8px;background:#fff;border:.6px solid #10a8732e}.as-art.a-cw i.on{background:#48a0b1;border:0}
+.as-art.a-map{padding:0}.as-art.a-map img{width:100%;height:100%;object-fit:cover}
+/* template row (steps 2, 3) */
+.as-tr{display:flex;align-items:center;gap:12px;padding:14px 28px;border-bottom:1px solid #e8ebf0}.as-tr>span:nth-child(2){display:flex;flex-direction:column;flex:1;min-width:0}
+.as-tr b{font-size:13px;color:var(--text-primary)}.as-tr small{font-size:11px;color:var(--text-muted)}
+.as-cnt{font-size:12px;font-weight:600;color:var(--brand-base)}
+/* step 2 */
+.as-f2{display:grid;grid-template-columns:minmax(0,327px) 130px;justify-content:start;gap:12px}
+.as-f2.as-f2-stack{grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:16px}
+/* returning users: step 2 modal sized to its content, so the fields and the tip share one width */
+.as-m.s2.dd{width:min(560px,100%)}
+.as-tpltag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;background:color-mix(in srgb,var(--c) 10%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 25%,#fff);margin-bottom:-6px}
+.as-tpltag .as-ico{width:24px;height:24px;border-radius:999px;background:#fff;box-shadow:none}.as-tpltag .as-ico img{width:14px;height:14px}
+.as-toprow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:-6px}.as-toprow .as-tpltag{margin:0}.as-toprow .ax-x{margin:-6px -6px -6px 0}
+.as-tpltag b{font:600 12px/16px var(--f-ui);color:color-mix(in srgb,var(--c) 70%,#0a0d12)}
+.as-hsp{flex:1;min-width:0}
+.as-fg{display:flex;flex-direction:column;gap:6px}.as-fg>span{font-size:12px;font-weight:700;color:var(--text-primary)}
+.as-fg em{font-style:normal;font-size:12px;font-weight:600;color:var(--red)}
+.as-in{height:40px;padding:0 12px;border:1px solid var(--border-strong);border-radius:6px;font:400 14px/20px var(--f-ui);color:var(--text-primary);background:#fff}.as-in::placeholder{color:#90a1b9}
+.as-fg.bad .as-in{border-color:var(--red)}
+.as-info{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff;color:#1d4ed8;font-size:12px;line-height:16px}
+.as-info-t{flex:1;min-width:0}.as-info-x{margin:-2px -4px -2px 0;width:22px;height:22px}
+.as-i{width:16px;height:16px;border-radius:50%;background:#3b82f6;color:#fff;display:grid;place-items:center;font:700 10px/1 var(--f-ui);flex:none}
+.as-info.teal{border-color:transparent;background:#eaf4f5;color:var(--brand-base);font-weight:600;text-align:left;align-self:stretch}.as-info.teal img{width:14px;height:14px}
+/* step 3 */
+.as-b3{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:0;padding:0}
+.as-l{display:flex;flex-direction:column;gap:12px;padding:20px 20px 20px 28px;min-width:0}
+.as-r{display:flex;flex-direction:column;gap:8px;padding:20px 28px 20px 16px;border-left:1px solid #e8ebf0;min-width:0}
+.as-tabs{display:flex;gap:16px;border-bottom:1px solid var(--border-base)}
+.as-tabs button{border:0;background:none;padding:6px 0;margin-bottom:-1px;border-bottom:2px solid transparent;font:600 13px/18px var(--f-ui);color:var(--text-muted);cursor:pointer}
+.as-tabs button.on{color:var(--text-primary);border-bottom-color:var(--text-primary)}
+.as-q{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:1px solid var(--border-base);border-radius:8px;background:var(--surface-page)}.as-q:focus-within{border-color:var(--border-focus)}
+.as-q img{width:14px;height:14px;opacity:.6}.as-q input{flex:1;border:0;background:none;outline:none;font:400 13px var(--f-ui);min-width:0}
+.as-fr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.as-kf{display:flex;gap:6px;flex-wrap:wrap}
+.as-kf button,.as-sel{height:28px;padding:0 10px;border:1px solid var(--border-base);border-radius:6px;background:#fff;font:600 12px var(--f-ui);color:var(--text-secondary);cursor:pointer}
+.as-kf button.on{border-color:#d8b4fe;background:#faf5ff;color:#7e22ce}
+.as-all{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text-secondary);cursor:pointer;white-space:nowrap}
+.as-chips{display:flex;gap:6px;flex-wrap:wrap}.as-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 10px;border-radius:999px;background:#eaf4f5;font-size:11px;font-weight:600;color:var(--brand-base)}
+.as-chip button{width:16px;height:16px;border:0;border-radius:50%;background:var(--brand-base);color:#fff;font-size:8px;cursor:pointer;padding:0}
+.as-drop{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px;border:1px dashed var(--brand-base);border-radius:8px;text-align:center;transition:background .15s}
+.as-drop.over,.as-drop:hover{background:#f3f9fa}.as-drop img{width:22px;height:22px;margin-bottom:4px}.as-drop b{font-size:13px;color:var(--text-primary)}.as-drop small{font-size:11px;color:var(--text-muted)}
+.as-drop-in{position:absolute;inset:0;opacity:0;cursor:pointer}
+.as-drop.big{padding:48px 16px;gap:6px}.as-drop.big img{width:40px;height:40px}.as-drop.big .ax-browse{margin-top:10px}
+.as-list,.as-selL{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.as-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid transparent;border-radius:8px;cursor:pointer}
+.as-row:hover{background:var(--surface-page)}.as-row.on{background:#f1f5f9;border-color:var(--border-base)}
+.as-row input{accent-color:var(--brand-base);width:15px;height:15px;flex:none}
+.as-th{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;flex:none;overflow:hidden;background:#fdf2fd;box-shadow:inset 0 0 0 1px #f5d0fe}
+.as-th.k-image{background:#eff6ff;box-shadow:inset 0 0 0 1px #bfdbfe}.as-th.k-audio{background:#fff7ed;box-shadow:inset 0 0 0 1px #fed7aa}
+.as-th img{width:14px;height:14px}.as-th img.as-photo{width:100%;height:100%;object-fit:cover}
+.as-rt{display:flex;flex-direction:column;flex:1;min-width:0}.as-rt b{font-size:13px;font-weight:600;color:var(--text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.as-rt small{font-size:11px;color:var(--text-muted)}
+.as-tag{padding:2px 6px;border-radius:4px;background:var(--surface-muted);font-size:10px;font-weight:600;color:var(--text-secondary)}
+.as-none{padding:12px 4px;font-size:12px;color:var(--text-muted)}
+.as-rh{display:flex;align-items:center;gap:8px}.as-rh b{font-size:13px}.as-rs{margin:0;font-size:11px;color:var(--text-muted)}
+.as-selL li[data-asord]{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--border-base);border-radius:8px;background:#fff;cursor:grab}
+.as-selL .as-th{width:26px;height:26px;border-radius:6px}.as-selL .as-th img{width:12px;height:12px}
+.as-hd{color:var(--text-muted);font-size:13px}.as-no{width:18px;height:18px;border-radius:4px;background:var(--surface-muted);display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--text-secondary);flex:none}
+.as-bar{height:4px;border-radius:999px;background:var(--border-base);overflow:hidden;margin-top:4px}.as-bar i{display:block;height:100%;background:var(--brand-base);border-radius:999px}
+.as-bn{font-size:11px;color:var(--text-muted)}
+.as-mapf{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--border-base);border-radius:8px}.as-mapf img{width:120px;height:68px;object-fit:cover;border-radius:6px}.as-mapf span{display:flex;flex-direction:column;flex:1}.as-mapf small{font-size:12px;color:var(--text-muted)}
+/* success */
+.as-ok{display:flex;flex-direction:column;align-items:center;gap:10px;padding:32px 40px 24px;text-align:center}
+.as-okc{width:48px;height:48px;border-radius:50%;background:var(--brand-base);display:grid;place-items:center;margin-bottom:6px}
+.as-ok h3{margin:0;font:800 24px/32px var(--f-ui);color:var(--text-primary)}.as-ok p{margin:0 0 8px;font-size:13px;color:var(--text-muted)}
+.as-foot.c{min-height:0}
+/* Sections page empty state */
+.as-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:72px 24px 96px}
+.as-sk{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:20px}.as-sk i{height:20px;border-radius:6px;background:var(--border-base)}.as-sk i:nth-child(1){width:200px}.as-sk i:nth-child(2){width:180px;opacity:.7}.as-sk i:nth-child(3){width:150px;opacity:.45}
+.as-empty h3{margin:0;font:800 18px/26px var(--f-ui);color:var(--text-primary)}.as-empty p{margin:0 0 10px;font-size:13px;line-height:20px;color:var(--text-muted)}
+@media (max-width:900px){.as-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.as-b3{grid-template-columns:1fr}.as-r{border-left:0;border-top:1px solid #e8ebf0;padding:16px 20px}.as-st:not(.cur){font-size:0;gap:0}}
+/* Explore templates row (above the section folders) */
+.xt{margin-bottom:20px}
+.xt-head{display:flex;flex-direction:column;gap:2px;margin:4px 0 12px}.xt-head .dlabel{margin:0}
+.xt-hint{font-size:12px;line-height:16px;color:var(--text-muted)}
+.xt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.xt-tile{position:relative;height:92px;border:0;border-radius:var(--card-radius);background:var(--bg);overflow:hidden;display:flex;align-items:flex-start;padding:16px 0 0 16px;text-align:left;cursor:pointer;font:inherit;transition:transform .15s,box-shadow .15s}
+.xt-tile:hover{transform:translateY(-2px);box-shadow:0 6px 16px -6px rgba(2,6,24,.18)}
+.xt-tile:hover .xt-front{transform:rotate(-2deg) translateY(-3px)}
+.xt-t{position:relative;z-index:1;display:flex;flex-direction:column;gap:2px;max-width:56%}
+.xt-t b{font-size:14px;line-height:19px;color:var(--text-primary)}
+.xt-t small{font-size:11px;line-height:14px;color:var(--text-secondary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.xt-art{position:absolute;right:-6px;top:14px;width:44%;height:97px}
+.xt-back{position:absolute;right:30px;top:14px;width:70%;height:76px;border-radius:8px;background:var(--c);opacity:.35;transform:rotate(-10deg)}
+.xt-front{position:absolute;right:6px;top:5px;width:84%;height:85px;border-radius:8px;background:#fff;padding:4px;box-shadow:0 4px 10px -2px rgba(2,6,24,.18);transform:rotate(-5deg);transition:transform .2s;overflow:hidden}
+.xt-front .as-art{height:100%;border-radius:5px;transform-origin:center;zoom:.575;height:132px}
+@media (max-width:1100px){.xt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.as-ht{flex:1;font:700 16px/22px var(--f-ui);color:var(--text-primary)}
+/* returning-user Add Section: template is the title; step heading one level smaller */
+.as-tr.in-h{flex:1;min-width:0;padding:0;border:0;gap:14px}
+.as-tr.in-h .as-ico{width:40px;height:40px;border-radius:8px}.as-tr.in-h .as-ico img{width:22px;height:22px}
+.as-tr.in-h b{font:800 20px/28px var(--f-ui);color:var(--text-primary)}.as-tr.in-h small{font-size:13px;line-height:18px}
+.as-m.dd .as-t h3{font:700 15px/22px var(--f-ui);color:var(--text-primary)}.as-m.dd .as-t p{font-size:13px;line-height:18px}
+/* Template info modal (Explore templates card -> about this template -> Use this template) */
+.xt-m{width:min(600px,100%);max-height:calc(100vh - 48px);background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden;animation:popin .16s ease-out;cursor:default}
+.xt-hero{position:relative;flex:none;height:190px;background:var(--bg);display:grid;place-items:center}
+.xt-hart{width:300px;height:150px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 10px 24px -8px rgba(2,6,24,.22);transform:rotate(-3deg)}
+.xt-hart .as-art{height:100%;border-radius:8px}
+.xt-x{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.85)}
+.xt-mb{flex:1;min-height:0;overflow:auto;padding:22px 28px 8px;display:flex;flex-direction:column;gap:18px}
+.xt-mt{display:flex;gap:14px;align-items:flex-start}.xt-mt .as-ico{width:40px;height:40px;border-radius:8px}.xt-mt .as-ico img{width:22px;height:22px}
+.xt-mt h2{margin:0;font:800 22px/30px var(--f-ui);color:var(--text-primary)}.xt-mt p{margin:2px 0 0;font-size:14px;line-height:20px;color:var(--text-secondary)}
+.xt-sec h3{margin:0 0 4px;font:700 14px/20px var(--f-ui);color:var(--text-primary)}.xt-sec p{margin:0;font-size:14px;line-height:20px;color:var(--text-secondary)}
+.xt-sec ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:20px;color:var(--text-secondary)}
+.xt-facts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.xt-facts div{padding:10px 12px;border-radius:10px;background:var(--surface-page)}.xt-facts dt{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted)}.xt-facts dd{margin:2px 0 0;font-size:13px;line-height:18px;font-weight:600;color:var(--text-primary)}
+.xt-note{margin:0;padding:10px 12px;border-radius:8px;background:#eaf4f5;color:var(--brand-active,#2a7f8f);font-size:12.5px;line-height:18px}
+.xt-mf{flex:none;display:flex;justify-content:space-between;gap:8px;padding:16px 28px;border-top:1px solid #e8ebf0}
+@media (max-width:560px){.xt-facts{grid-template-columns:1fr}.xt-hart{width:240px;height:120px}}
+/* Explore templates as one closable card */
+.xt.xt-card{position:relative;background:#fff;border-radius:var(--card-radius);padding:20px 20px 20px;box-shadow:0 1px 3px rgba(2,6,24,.06);margin-bottom:24px}
+.xt-card .xt-head{margin-top:0;padding-right:44px}
+.xt-hide{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:0;border-radius:999px;background:var(--surface-muted,#f1f5f9);font:600 13px/18px var(--f-ui);color:var(--text-secondary);cursor:pointer}.xt-hide:hover{background:var(--slate-200,#e2e8f0);color:var(--text-primary)}
+.xt-card .xt-head{padding-right:96px}
+.xt-show{color:var(--brand-base)}
+/* info modal: bigger illustration; body text lines up with the title text (past the icon) */
+.xt-hero{height:250px}
+.xt-hart{width:420px;height:210px;padding:10px;border-radius:14px}
+.xt-hart .as-art{zoom:1.45;height:131px}
+.xt-mb>:not(.xt-mt){margin-left:54px}
+@media (max-width:560px){.xt-hero{height:200px}.xt-hart{width:300px;height:150px}.xt-hart .as-art{zoom:1;height:100%}.xt-mb>:not(.xt-mt){margin-left:0}}
+.xt-notice{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#eaf4f5;color:var(--brand-active,#2a7f8f);font-size:13px;line-height:18px}
+.xt-notice span{flex:1}.xt-nbtn{flex:none;height:32px;padding:0 12px;border:0;border-radius:999px;background:#fff;font:700 13px/18px var(--f-ui);color:var(--brand-base);cursor:pointer}.xt-nbtn:hover{background:#f6fbfc}
+/* Layout Templates page: expanded template cards */
+.xl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.xl-card{display:flex;flex-direction:column;background:#fff;border-radius:var(--card-radius);overflow:hidden;box-shadow:0 1px 3px rgba(2,6,24,.06)}
+.xl-hero{position:relative;height:200px;background:var(--bg);display:grid;place-items:center;overflow:hidden}
+.xl-hero .xt-back{position:absolute;width:300px;height:150px;border-radius:12px;background:var(--c);opacity:.35;transform:translate(-14px,10px) rotate(-8deg)}
+.xl-art{position:relative;width:320px;height:160px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 10px 24px -8px rgba(2,6,24,.22);transform:rotate(-3deg);transition:transform .2s}
+.xl-card:hover .xl-art{transform:rotate(-1deg) translateY(-3px)}
+.xl-art .as-art{zoom:1.1;height:131px;border-radius:8px}
+.xl-b{display:flex;flex-direction:column;gap:16px;padding:22px 24px 24px;flex:1}
+.xl-b .xt-mt h3{margin:0;font:800 20px/28px var(--f-ui);color:var(--text-primary)}
+.xl-in{display:flex;flex-direction:column;gap:14px;margin-left:54px;flex:1}
+.xl-in .xt-sec h4{margin:0 0 4px;font:700 14px/20px var(--f-ui);color:var(--text-primary)}
+.xl-f{margin-top:auto;display:flex;justify-content:flex-end}
+@media (max-width:1100px){.xl-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.xl-in{margin-left:0}.xl-art{width:260px;height:130px}.xl-art .as-art{zoom:.9;height:126px}}
+/* Layout Templates: compact cards, all 4 in one row */
+.xl-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.xl-hero{height:140px}
+.xl-hero .xt-back{width:170px;height:88px;border-radius:10px;transform:translate(-8px,8px) rotate(-8deg)}
+.xl-art{width:190px;height:96px;padding:6px;border-radius:10px}
+.xl-art .as-art{zoom:.64;height:131px;border-radius:7px}
+.xl-b{gap:12px;padding:16px 16px 18px}
+.xl-b .xt-mt{gap:10px}.xl-b .xt-mt .as-ico{width:32px;height:32px;border-radius:7px}.xl-b .xt-mt .as-ico img{width:18px;height:18px}
+.xl-b .xt-mt h3{font-size:16px;line-height:22px}.xl-b .xt-mt p{font-size:12.5px;line-height:18px}
+.xl-in{margin-left:0;gap:12px}
+.xl-in .xt-sec h4{font-size:13px;line-height:18px;margin-bottom:2px}
+.xl-in .xt-sec p,.xl-in .xt-sec ul{font-size:12.5px;line-height:18px}
+.xl-in .xt-facts{grid-template-columns:1fr;gap:6px}
+.xl-in .xt-facts div{padding:8px 10px}
+.xl-in .xt-note{font-size:12px;line-height:17px}
+.xl-f .btn{width:100%}
+@media (max-width:1100px){.xl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.xl-grid{grid-template-columns:1fr}}
+/* section folder card thumbnail: template wireframe on the template colour */
+.dfolder.card .fthumb{overflow:hidden}
+.sthumb{position:absolute;inset:0;background:var(--bg);display:grid;place-items:center}
+.sthumb-back{position:absolute;width:min(200px,62%);height:58%;border-radius:10px;background:var(--c);opacity:.35;transform:translate(-10px,10px) rotate(-8deg)}
+.sthumb-front{position:relative;width:min(220px,72%);height:120px;padding:6px;border-radius:10px;background:#fff;box-shadow:0 8px 20px -8px rgba(2,6,24,.25);transform:rotate(-4deg);transition:transform .2s;overflow:hidden}
+.sthumb-front .as-art{zoom:.82;height:132px;border-radius:7px}
+.dfolder.card:hover .sthumb-front{transform:rotate(-2deg) translateY(-3px)}
+.dfolder.card .fthumb .chip{z-index:1}
+/* section card wireframe: upright, no tilted back card (Figma "Section Cards" 7205:26597) */
+.sthumb-back{display:none}
+.sthumb-front{transform:none;width:min(240px,80%);height:118px;padding:0;background:none;box-shadow:none;border-radius:10px}
+.sthumb-front .as-art{zoom:.9;height:131px;border-radius:10px}
+.dfolder.card:hover .sthumb-front{transform:translateY(-3px)}
+/* section card image = the template wireframe filling the whole thumbnail, exactly like the Figma
+   "Section Cards" art (220x132 artboard, scaled to the thumbnail width by sthumbFit()) */
+.sthumb{background:#d4e5e9;display:block}
+.sthumb-front{position:absolute;left:0;top:0;width:220px;height:132px;padding:0;border-radius:0;transform-origin:0 0;transition:none}
+.sthumb-front .as-art{zoom:1;width:220px;height:132px;border-radius:0}
+.dfolder.card:hover .sthumb-front{transform:var(--fit,none)}
+/* section card text: same type as the exhibition card title + date line */
+.dfolder .sec-ft{display:flex;flex-direction:column;gap:4px;min-width:0;padding:0 2px}
+.dfolder .sec-ft .exs-n{font:var(--card-title);color:var(--text-primary)}
+.dfolder .sec-ft button.exs-d{border:0;background:none;padding:2px 6px;margin:0 -6px;border-radius:6px;font:inherit;font-size:var(--card-meta-size);line-height:18px;color:var(--text-muted);cursor:pointer;text-align:left;width:fit-content}
+.dfolder .sec-ft button.exs-d:hover{background:var(--surface-muted);color:var(--text-primary)}
+.dfolder .sec-ft button.exs-d:focus-visible{outline:2px solid var(--border-focus);outline-offset:1px}
+/* template icon top-left of the image; coloured pill shows as a tooltip on hover / focus */
+.sec-tpl{position:absolute;top:10px;left:10px;z-index:2;display:grid;place-items:center;border-radius:8px;outline:none}
+.sec-tpl .as-ico{width:30px;height:30px;border-radius:8px;background:#fff;box-shadow:0 1px 3px rgba(2,6,24,.14)}
+.sec-tpl .as-ico img{width:18px;height:18px}
+.sec-tip{position:absolute;left:0;top:calc(100% + 6px);white-space:nowrap;opacity:0;transform:translateY(-2px);pointer-events:none;transition:opacity .12s,transform .12s}
+.sec-tip .tpill{box-shadow:0 2px 8px rgba(2,6,24,.15);background:color-mix(in srgb,var(--c) 14%,#fff)}
+.sec-tpl:hover .sec-tip,.sec-tpl:focus-visible .sec-tip{opacity:1;transform:none}
+.sec-tpl:focus-visible .as-ico{outline:2px solid var(--border-focus);outline-offset:1px}
+/* ===== Pill text standard (Component sheet "Pills, tags & badges"): every pill in the CMS uses
+   12px / 16px, sentence case, normal letter spacing, and no leading dot ===== */
+.chip,.tpill,.pillc,.nf-st,.db-tag,.ml-k,.ml-sz,.st-lang,.fchip,.as-chip,.chip.pend,.sec-tip .tpill,.ax-head .chip,
+.exs-card .chip,.dfile .chip,.ml-card .chip,.dfile .tpill,.exs-img .st-trig,.fthumb .st-trig,.ax-appr .ax-pop-h .chip{
+  font-size:12px!important;line-height:16px!important;text-transform:none!important;letter-spacing:normal!important}
+.nf-st img{display:none}
+.nf-st{gap:0;padding:2px 8px;border-radius:999px}
+/* Add section dropdown hugs its content: no empty space to the right of the option text */
+.as-dd{width:max-content;max-width:min(360px,calc(100vw - 32px))}
+.as-dd-o{padding-right:14px}
+/* template icon now sits left of the section title (tooltip pill still on hover / focus) */
+.sec-ft .sec-tpl{position:relative;top:auto;left:auto;flex:none}
+.sec-ft .sec-tpl .as-ico{width:26px;height:26px;border-radius:7px;background:var(--surface-muted,#f1f5f9);box-shadow:none}
+.sec-ft .sec-tpl .as-ico img{width:16px;height:16px}
+.sec-ft .exs-nr{justify-content:flex-start}.sec-ft .exs-nr .exs-n{flex:1}
+.sec-ft .sec-tip{top:auto;bottom:calc(100% + 6px);transform:translateY(2px)}.sec-ft .sec-tpl:hover .sec-tip,.sec-ft .sec-tpl:focus-visible .sec-tip{transform:none}
+/* ⋮ card menu */
+.card-more{flex:none;display:grid;place-items:center;width:28px;height:28px;margin:-4px -6px -4px -2px;padding:0;border:0;border-radius:8px;background:none;color:var(--text-muted);cursor:pointer}
+.card-more svg{fill:currentColor;width:18px;height:18px}
+.card-more:hover,.card-more[aria-expanded="true"]{background:var(--slate-100);color:var(--text-primary)}
+.card-more:focus-visible{outline:2px solid var(--border-focus);outline-offset:1px}
+.cm-pop{position:fixed;z-index:60;min-width:176px;box-sizing:border-box;background:#fff;border:1px solid var(--border-base);border-radius:10px;padding:4px;box-shadow:0 10px 20px -6px rgba(2,6,24,.16);font-family:var(--f-ui);animation:popin .12s ease-out}
+.cm-pop hr{border:0;border-top:1px solid var(--border-base);margin:4px -4px}
+.cm-opt{display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;border:0;border-radius:6px;background:none;font:500 13px/18px var(--f-ui);color:var(--text-primary);text-align:left;cursor:pointer}
+.cm-opt img{width:16px;height:16px;opacity:.7}
+.cm-opt:hover,.cm-opt:focus-visible{background:var(--surface-muted);outline:none}
+.cm-opt.danger{color:var(--red,#dc2626)}.cm-opt.danger img{filter:invert(22%) sepia(90%) saturate(3000%) hue-rotate(350deg);opacity:1}
+.cm-opt.danger:hover{background:#fef2f2}
+/* screen cards: same layout as section cards */
+.scr-card .scr-thumb{background:var(--surface-muted)}
+.scr-card .scr-thumb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scr-card .scr-thumb .dph{position:absolute;inset:0}
+.scr-by{display:flex;align-items:center;gap:6px;font-size:var(--card-meta-size,12px);line-height:18px;color:var(--text-muted)}
+.scr-by .av{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:9px;font-weight:700;flex:none}
+.dfolder .scr-by span.av{color:#fff;font-size:9px;line-height:1;font-weight:700}
+/* avatar initials: line box = circle height so the letters sit dead centre */
+.dfolder .scr-by span.av{display:block;line-height:20px;text-align:center;letter-spacing:0;padding:0;overflow:hidden}
+/* custom cover image on section cards */
+.sthumb.cover{background:#000}.sthumb.cover img{width:100%;height:100%;object-fit:cover;display:block}
+/* template facts as headed sections with pills */
+.xt-pills{display:flex;flex-wrap:wrap;gap:6px}
+.xt-pills .ml-k{position:static}
+.ml-k.k-map{background:var(--brand-base)}
+.xt-m .xt-hero{height:310px}
+/* Figma "Pills" (6676:1833): Type=Media (Image / Audio / Video / 3D) and Type=Default, Status=Grey.
+   Tinted fill + 1px border in the same hue, Nunito Medium 12px, fully rounded. No dropdown chevron here. */
+.mpill,.gpill{display:inline-flex;align-items:center;gap:2px;padding:3px 10px;border-radius:9999px;font:500 12px/16px var(--f-ui);white-space:nowrap}
+.mpill{border:1px solid currentColor}
+.mpill.m-image{background:#dbeafe;color:#1447e6}
+.mpill.m-audio{background:#ffedd4;color:#e47009}
+.mpill.m-video{background:#fae8ff;color:#a800b7}
+.mpill.m-3d{background:#ecfcca;color:#497d00}
+.gpill{padding:4px 10px;background:#cad5e2;color:#314158}
+/* template info pop-up: fixed height on every screen size; the text area scrolls when it overflows */
+.xt-m{height:min(680px,calc(100vh - 48px));max-height:none}
+.xt-m .xt-mb{flex:1;min-height:0;overflow-y:auto}
+/* Media Library: the Figma media pill sits where the old badge was (top-left of the thumbnail) */
+.ml-k.mpill{color:inherit}.ml-k.mpill.m-image{color:#1447e6}.ml-k.mpill.m-video{color:#a800b7}.ml-k.mpill.m-audio{color:#e47009}.ml-k.mpill.m-3d{color:#497d00}
+.ml-k.mpill{padding:3px 10px;font-weight:500}
+/* step 2 (Name & Configure): screen name field 25% narrower (623px -> ~467px), modal narrows with it */
+.as-m.s2{width:min(665px,100%)}
+/* Canvas header ⋮ button (opens the Screen settings menu) */
+.cc-more{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:8px;background:none;color:var(--text-primary);cursor:pointer}
+.cc-more svg{fill:currentColor;width:18px;height:18px}
+.cc-more:hover,.cc-more[aria-expanded="true"]{background:var(--slate-100)}
+.cc-more:focus-visible{outline:2px solid var(--border-focus);outline-offset:1px}
+/* Canvas bottom-right toolbar (Preview, Help): icon-only, no outline */
+.cc-bot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cc-bot .cc-foot{margin:0;min-width:0}
+.cc-tb{display:flex;align-items:center;gap:4px;flex:none;margin-left:auto}
+.cc-tbi{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:8px;background:none;color:var(--text-muted);cursor:pointer}
+.cc-tbi.cc-play{color:var(--brand-base)}.cc-tbi.cc-play.on{background:var(--brand-subtle)}
+.cc-tbi img{width:22px;height:22px}
+.cc-tbi:hover{background:var(--slate-100);color:var(--text-primary)}
+.cc-tbi:focus-visible{outline:2px solid var(--border-focus);outline-offset:1px}
+/* Help tooltip (canvas toolbar): the canvas guidance copy, shown on hover / keyboard focus */
+.cc-help{position:relative;display:inline-flex}
+.cc-tip{position:absolute;right:0;bottom:calc(100% + 8px);z-index:20;width:max-content;max-width:260px;padding:8px 12px;border-radius:8px;background:var(--slate-900,#0f172b);color:#fff;font:500 12px/16px var(--f-ui);text-align:left;box-shadow:0 8px 16px -6px rgba(2,6,24,.25);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease,visibility .15s;pointer-events:none}
+.cc-tip::after{content:"";position:absolute;right:13px;top:100%;border:5px solid transparent;border-top-color:var(--slate-900,#0f172b)}
+.cc-help:hover .cc-tip,.cc-help:focus-within .cc-tip{opacity:1;visibility:visible;transform:none}
+.cc-bot{justify-content:flex-end}
+/* Canvas subtitle sits right under the canvas title */
+.canvas>.cc-head+.cc-tools{margin-top:-14px}
+.canvas>.cc-head+.cc-tools>.hint{align-self:flex-start}
+/* Canvas card fits the browser window: the preview stage is capped by the viewport height
+   (330px = top bar + card padding, title, subtitle, toolbar and breathing room). Width follows the kiosk ratio. */
+.canvas{min-height:0;align-self:start;--cc-stage-h:max(220px,calc(100vh - 330px))}
+.canvas>.md-stage,.canvas>.gal-stage,.canvas>.stage{max-width:calc(var(--cc-stage-h) * 1070 / 601.875);margin-left:auto;margin-right:auto;width:100%}
+/* Header, subtitle and toolbar line up with the (capped, centred) preview edges; ⋮ dots sit on the preview's right edge */
+.canvas:has(>.md-stage,>.gal-stage,>.stage)>:is(.cc-head,.cc-tools,.cc-bot){width:100%;max-width:calc(var(--cc-stage-h) * 1070 / 601.875);margin-left:auto;margin-right:auto;box-sizing:border-box}
+.cc-head .cc-more{margin-right:-19px}
+.canvas>.cc-tools>.hint{font:400 14px/20px var(--f-ui);color:var(--text-muted)}
+/* Leave-editor prompt footer: Discard on the left, Keep editing + Save draft on the right */
+.modal.dialog .dg-r{display:flex;gap:8px}
+
+/* ===== Info bar standard (one style for every info note, in modals and on pages) =====
+   Teal tint, 12/16 semibold brand text, 10×14 padding, 8px radius, no border, no leading dot or icon,
+   optional ✕ (.info-x / .banner-x) on the right. Warning and error banners keep their own colours. */
+.ax-note,.as-info,.as-info.teal,.xt-note,.am-info,.banner:not(.warn):not(.err){display:flex;align-items:center;gap:8px;padding:10px 14px;border:0;border-radius:8px;background:#d4e5e9;color:var(--brand-base);font:600 12px/16px var(--f-ui);text-align:left}
+.ax-note>span,.as-info>span:not(.as-i),.banner:not(.warn):not(.err)>p{flex:1;min-width:0;margin:0;color:inherit;font:inherit}
+.ax-note>b,.as-info .as-i,.as-info>img,.banner:not(.warn):not(.err)>.i{display:none}
+.info-x,.banner:not(.warn):not(.err) .banner-x{flex:none;display:grid;place-items:center;width:24px;height:24px;margin:-4px -6px -4px 0;padding:0;border:0;border-radius:6px;background:none;color:var(--brand-base);cursor:pointer;opacity:.8}
+.info-x img,.banner:not(.warn):not(.err) .banner-x img{width:14px;height:14px}
+.info-x:hover,.banner:not(.warn):not(.err) .banner-x:hover{background:rgba(58,148,164,.14);opacity:1}
+.info-x:focus-visible{outline:2px solid var(--border-focus);outline-offset:1px}
+
+/* Canvas toolbar as one pill (room for more tools later); Help icon in brand teal like Preview */
+.cc-tb{gap:2px;padding:4px;border:1px solid var(--border-base);border-radius:9999px;background:var(--surface-base)}
+.cc-tb .cc-tbi{width:36px;height:36px;border-radius:9999px;color:var(--brand-base)}
+.cc-tb .cc-tbi:hover{background:var(--slate-100);color:var(--brand-hover,var(--brand-base))}
+
+/* Help tooltip opens below the toolbar so it never covers the preview */
+.cc-tip{bottom:auto;top:calc(100% + 12px);transform:translateY(-4px)}
+.cc-tip::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--slate-900,#0f172b)}
+.cc-help:hover .cc-tip,.cc-help:focus-within .cc-tip{transform:none}
+
+
+/* Canvas toolbar zoom segment + zoomed stages (zoom in crops to the card, zoom out shrinks) */
+.cc-zoom{display:inline-flex;align-items:center}
+.cc-zv{min-width:44px;text-align:center;font:600 13px/20px var(--f-ui);color:var(--text-primary);font-variant-numeric:tabular-nums}
+.cc-sep{width:1px;height:20px;margin:0 4px;background:var(--border-base)}
+.canvas{overflow-x:clip}
+.canvas>.md-stage,.canvas>.gal-stage{width:calc(100% * var(--gz,1))!important;max-width:calc(var(--cc-stage-h) * 1070 / 601.875 * var(--gz,1));align-self:center;flex:none}
+
+.canvas>.cc-head+.cc-tools{margin-top:-8px}
+
+/* Full-screen preview controls: one icon toolbar pill, bottom right, same on every template */
+.pv-bar.pv-tb{top:auto;bottom:max(16px,env(safe-area-inset-bottom,0px));right:max(16px,env(safe-area-inset-right,0px));gap:2px;padding:4px;border-radius:9999px;background:#fff;box-shadow:0 8px 24px -8px rgba(2,6,24,.45)}
+.pv-tbi{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:9999px;background:none;color:var(--brand-base);cursor:pointer}
+.pv-tbi:hover{background:var(--slate-100)}
+.pv-tbi:focus-visible{outline:2px solid var(--border-focus);outline-offset:1px}
+
+/* Side panel = same height as the Preview canvas card; its content scrolls inside */
+.work:has(>.panel.canvas)>aside.panel{height:var(--cc-h,798px);max-height:var(--cc-h,798px);min-height:0;align-self:start;box-sizing:border-box}
+.work:has(>.panel.canvas)>aside.panel.rail{overflow-y:auto;overscroll-behavior:contain}
+
+/* Canvas title lines up with the side panel tab labels; both cards a little shorter (stage reserve 330 → 400px) */
+.work>.panel.canvas{padding-top:8px;--cc-stage-h:max(200px,calc(100vh - 400px))}
+.work:has(>.panel.canvas)>aside.panel.rail{padding-top:16px}
+/* ~12px shorter: tighter gaps around the preview (16 → 12) and bottom padding (20 → 16); side panel follows */
+.work>.panel.canvas{gap:12px;padding-bottom:16px}
+.canvas>.cc-head+.cc-tools{margin-top:-4px}
+
+/* ===== Shell components (one place to restyle every template) =====
+   .pc-shell = Preview canvas card (previewCanvas() in js/17-canvas-menu.js)
+   .sp-shell = side panel card (spOpen() in js/17-canvas-menu.js); its height always equals the canvas card. */
+.pc-shell,.sp-shell{border-radius:24px;border:1px solid var(--border-base);background:#fff}
+.work>.panel.canvas.pc-shell{padding:8px 40px 12px;gap:12px}
+.sp-shell{display:flex;flex-direction:column;overflow:hidden}
+.sp-shell>.me-tabs{padding:16px 24px 0;flex:none}
+.sp-shell>.me-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.sp-shell>.rail-body{display:flex;flex-direction:column;gap:16px;padding:16px 24px 20px}
+/* Same row heights on every template: picker row is always 36px (fits the map's Upload / Add hotspot buttons),
+   and the hotspot-edit preview (.stage-scene) is capped like every other stage */
+.pc-shell>.cc-tools{height:36px;min-height:36px}
+.pc-shell>.stage-scene{width:100%;max-width:calc(var(--cc-stage-h) * 1070 / 601.875);margin-left:auto;margin-right:auto;align-self:center;flex:none}
+.pc-shell:has(>.stage-scene)>:is(.cc-head,.cc-tools,.cc-bot){width:100%;max-width:calc(var(--cc-stage-h) * 1070 / 601.875);margin-left:auto;margin-right:auto;box-sizing:border-box}
+/* bottom padding 12px keeps the agreed 576px at 1440×800 with the 36px picker row */
+
+/* Editor: screen tabs sit a little closer to the header (28 → 20px) */
+.content>.phd+.tabs{margin-top:-8px}
+/* Role pill tooltip opens to the LEFT of the pill, so the side panel's scroll area can't clip it */
+.role-pill[data-rtip]::after{right:calc(100% + 8px);bottom:auto;top:50%;transform:translate(2px,-50%)}
+.role-pill[data-rtip]:hover::after,.role-pill[data-rtip]:focus-visible::after{transform:translate(0,-50%)}
+
+/* ===== Moving Display Pages tab ===== */
+.pg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pg-card{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:1px solid var(--border-base);border-radius:var(--card-radius);background:#fff;text-align:left;cursor:pointer;font:inherit;color:var(--text-primary)}
+.pg-card:hover{background:var(--surface-muted)}
+.pg-card:focus-visible{outline:2px solid var(--border-focus);outline-offset:1px}
+.pg-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--slate-100)}
+.pg-ic.r-landing{background:#c4dfe4}.pg-ic.r-transition{background:#f3e3fb}.pg-ic img{width:20px;height:20px}
+.pg-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pg-t b{font:700 15px/20px var(--f-ui)}.pg-t span{font-size:13px;line-height:18px;color:var(--text-muted)}.pg-t small{font-size:12px;color:var(--brand-base);font-weight:600}
+.pg-card .chev{color:var(--text-muted);font-size:20px}
+.pg-head{display:flex;align-items:flex-start;gap:10px}
+.pg-back{flex:none;display:grid;place-items:center;width:28px;height:28px;margin-top:2px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}
+.pg-back img{transform:rotate(90deg);width:16px;height:16px}.pg-back:hover{background:var(--slate-100)}
+/* item editor shows content only: style comes from the page */
+.md-item-edit .txgrp-st,.md-item-edit .md-layout,.md-item-edit .frow:has(.hexfield),.md-item-edit .frow:has(.fss),.md-item-edit .fgrp:has([data-act="mdSpeed"]){display:none}
+.pg-note .pg-go img{transform:rotate(-90deg)}
+.cc-pglabel{display:inline-flex;align-items:center;height:32px;margin:0}
+/* breadcrumb under the side panel tabs (Media Sequence › Edit media) */
+.me-tabs .md-crumb{min-height:0;margin:12px 0 0;padding:0}
+.me-tabs .md-crumb .mc{height:26px;font-size:14px}
+.md-panel:not(.md-pages):not(.md-item-edit)>.me-scroll>.me-body{padding-top:16px}
+/* Pages v2: three small vertical cards (like the section cards, smaller) */
+.pg-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pg-vcard{display:flex;flex-direction:column;gap:10px;width:100%;padding:8px 8px 12px;border:0;border-radius:var(--card-radius);background:#fff;box-shadow:0 1px 3px rgba(2,6,24,.08),0 0 0 1px var(--border-base);text-align:left;cursor:pointer;font:inherit;color:var(--text-primary);transition:box-shadow .15s,transform .15s}
+.pg-vcard:hover{box-shadow:0 8px 20px rgba(2,6,24,.1),0 0 0 1px var(--border-base);transform:translateY(-2px)}
+.pg-vcard:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px}
+.pg-img{display:block;aspect-ratio:16/10;border-radius:var(--card-media-radius);overflow:hidden;background:#d4e5e9}
+.pg-img>img{width:100%;height:100%;object-fit:cover;display:block}
+.pg-ph{display:grid;place-items:center;width:100%;height:100%}.pg-ph.r-transition{background:#f3e3fb}.pg-ph.r-standard{background:var(--slate-100)}.pg-ph img{width:28px;height:28px}
+.pg-vt{display:flex;flex-direction:column;gap:2px;padding:0 4px}
+.pg-vt b{font:600 14px/20px var(--f-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-vt span{font-size:12px;line-height:16px;color:var(--text-muted)}
+.md-pages>.me-scroll>.me-body{padding-top:16px}
+/* one breadcrumb style for both side panel tabs */
+.me-tabs .md-crumb{display:flex;align-items:center;gap:4px;margin:12px 0 0}
+.me-tabs .md-crumb .mc{height:26px;padding:0 8px;margin-left:-8px;font:600 14px/20px var(--f-ui)}
+.me-tabs .md-crumb .mc+.mc-sep+.mc{margin-left:0}
+/* Pages cards: two per row, item-count pill on the image's top right */
+.pg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pg-img{position:relative}
+.pg-cnt{position:absolute;top:8px;right:8px;padding:2px 10px;border-radius:9999px;background:rgba(255,255,255,.92);color:var(--text-primary);font:500 12px/16px var(--f-ui);box-shadow:0 1px 2px rgba(2,6,24,.12)}
+.me-tabs .md-crumb h2.mc{margin:0 0 0 -8px}
+/* Edit media = media only: the Landing button text now lives in Pages > Landing page */
+.md-item-edit .fgrp:has(#md-cta){display:none}
+/* a Landing item has no translatable text left (its button text is page style), so no language switch */
+.md-item-edit:has(.rn-btn.r-landing) .fgrp:has([data-act="mdLang"]){display:none}
+
+/* "Set as" menu matched to Figma (MDEX CMS 9768:70109): light icon tiles #E7F3F5 (also on the selected row),
+   selected row teal-100 #C4DFE4, shadow 0 6px 10px rgba(0,0,0,.18), 228px rows */
+.pop.role-menu{width:250px;padding:12px 10px 10px;gap:4px;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 6px 10px rgba(0,0,0,.18)}
+.pop.role-menu .ti,.pop.role-menu button.on .ti{background:#e7f3f5}
+.pop.role-menu button.on{background:#c4dfe4}
+.pop.role-menu button{width:228px;padding:8px 6px;gap:10px}
+.pop.role-menu .tl{font:500 14px/20px var(--f-ui);color:#020618}
+.pop.role-menu .tl small{font:400 11px/20px var(--f-ui);color:#62748e}
+.pop.role-menu .pop-head p{width:222px}
+.pop.role-menu button>img:last-child{width:15px;height:15px}
+
+/* ===== Side panel field standard (all templates): every single-line field is 38px tall,
+   14px text, 8×12 padding, 6px corners. Text areas keep their height but share the padding and type. ===== */
+.work>aside.panel input.inp,.work>aside.panel select.inp,.work>aside.panel .fss,.work>aside.panel .hexfield{box-sizing:border-box;height:38px;min-height:38px;border-radius:6px;font-size:14px;line-height:20px}
+.work>aside.panel input.inp,.work>aside.panel select.inp,.work>aside.panel .fss{padding:8px 12px}
+.work>aside.panel .hexfield{padding:5px 12px 5px 8px}
+.work>aside.panel textarea.ta{padding:8px 12px;font-size:14px;line-height:20px;border-radius:6px}
+/* Moving Display: the language switch moved to Screen settings, so it's hidden in the side panel */
+.md-panel .fgrp:has(>.seg [data-act="mdLang"]){display:none}
+/* Language dropdown in side panels: a normal 38px field, half width */
+.lang-dd select.inp{max-width:240px;appearance:auto}
+.md-item-edit:has(.rn-btn.r-landing) .lang-dd{display:none}
+.cust-langs button:disabled{opacity:1;cursor:default}
+
+/* Screen settings modal: one header only (title + template chip, subtitle); no inner box */
+.modal.cust .cust-box{border:0;border-radius:0;padding:0}
+.modal.cust .cust-title{display:inline-flex;align-items:center;gap:10px}
+.modal.cust .cust-title .chip{font-size:12px;line-height:16px;font-weight:500}
+/* Language dropdown = the Font size dropdown component (.fss + .fsd) */
+.lang-dd{position:relative;width:240px;max-width:100%}
+.lang-dd .lang-btn{width:100%;justify-content:space-between}
+.lang-dd .lang-list{top:calc(100% + 4px);width:100%;height:auto;box-sizing:border-box}
+/* Page editor title row: bold page name, Language dropdown on the right (applies to every field below) */
+.pg-ttl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--border-base)}
+.pg-ttl h3{margin:0;font:700 16px/24px var(--f-ui);color:var(--text-primary)}
+.lang-dd.compact{width:auto;flex:none}
+.lang-dd.compact .lang-btn{width:auto;min-width:140px;gap:8px;justify-content:flex-start}
+.lang-dd.compact .lang-btn .v{flex:1}
+.lang-dd.compact .lang-btn img:first-child{width:16px;height:16px;opacity:.7}
+.lang-dd.compact .lang-list{left:auto;right:0;width:180px}
+
+/* Language button — Figma "Language Button / Picker", Small variant × --k (0.69 → 40px tall to sit in the panel title row) */
+.lang-dd.kl{--k:.69;--klu:1px;position:relative;width:auto;flex:none}
+.kl-btn{display:flex;align-items:center;gap:calc(var(--klu) * 9.6 * var(--k));height:calc(var(--klu) * 57.6 * var(--k));padding:0 calc(var(--klu) * 16 * var(--k)) 0 calc(var(--klu) * 19.2 * var(--k));border:calc(var(--klu) * 1.2 * var(--k)) solid #fff;border-radius:9999px;background:rgba(255,255,255,.8);backdrop-filter:blur(calc(var(--klu) * 9.6 * var(--k)));box-shadow:0 calc(var(--klu) * 3.2 * var(--k)) calc(var(--klu) * 9.6 * var(--k)) rgba(2,6,24,.12);cursor:pointer;font:inherit}
+.kl-btn .kl-g{width:calc(var(--klu) * 25.6 * var(--k));height:calc(var(--klu) * 25.6 * var(--k))}
+.kl-btn .kl-c{width:calc(var(--klu) * 19.2 * var(--k));height:calc(var(--klu) * 19.2 * var(--k));transition:transform .15s}
+.kl-btn .kl-t{font:700 calc(var(--klu) * 19.2 * var(--k))/1 var(--f-kiosk);color:#020618;white-space:nowrap}
+.kl-btn .kl-t.zh{font-family:"Noto Sans SC",var(--f-kiosk)}
+.lang-dd.kl.open .kl-btn{background:#c4dfe4}
+.lang-dd.kl.open .kl-t{color:#2a7f8f}
+.lang-dd.kl.open .kl-c{transform:rotate(180deg)}
+.kl-btn:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px}
+.kl-sheet{position:absolute;top:calc(100% + var(--klu) * 12.8 * var(--k));right:0;z-index:30;display:flex;flex-direction:column;gap:calc(var(--klu) * 3.2 * var(--k));padding:calc(var(--klu) * 9.6 * var(--k));border:calc(var(--klu) * 1.2 * var(--k)) solid #fff;border-radius:calc(var(--klu) * 12.8 * var(--k));background:rgba(255,255,255,.9);backdrop-filter:blur(calc(var(--klu) * 9.6 * var(--k)));box-shadow:0 calc(var(--klu) * 3.2 * var(--k)) calc(var(--klu) * 9.6 * var(--k)) rgba(2,6,24,.12)}
+.kl-opt{display:flex;align-items:center;justify-content:center;min-width:calc(var(--klu) * 128 * var(--k));height:calc(var(--klu) * 64 * var(--k));padding:0 calc(var(--klu) * 16 * var(--k));border:0;border-radius:calc(var(--klu) * 9.6 * var(--k));background:none;font:700 calc(var(--klu) * 19.2 * var(--k))/1 var(--f-kiosk);color:#1a1a1a;cursor:pointer}
+.kl-opt.zh{font-family:"Noto Sans SC",var(--f-kiosk)}
+.kl-opt.on{background:#c4dfe4;color:#2a7f8f}
+.kl-opt:not(.on):hover{background:var(--slate-100)}
+.pg-ttl h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Edit media title line: name … language · Set as icon · bin (the old "Set as" row is hidden) */
+.md-item-edit .me-head .hs-name{gap:10px}
+.md-item-edit .role-note{display:none}
+.md-item-edit .rn-icon{position:relative;flex:none;display:flex}
+.md-item-edit .rn-icon .role-pill{position:static;width:32px;height:28px;padding:0;justify-content:center}
+.md-item-edit .rn-icon .pop.role-menu{right:0;left:auto;top:calc(100% + 6px);transform-origin:right top}
+.md-item-edit .me-head .lang-dd.kl{--k:.6}
+
+/* ===== Media Sequence rows edit in place ===== */
+.md-crumb-row{justify-content:space-between}
+.mc-grp{display:flex;align-items:center;gap:4px;min-width:0}
+.md-ilist .md-irow{display:flex;align-items:center;gap:8px;width:100%;padding:10px 92px 10px 12px;border:1px solid var(--border-base);border-radius:12px;background:#fff;cursor:pointer;box-sizing:border-box}
+.md-ilist .md-irow.sel{border-color:var(--primary)}
+.md-ilist .mt-btn{position:relative;padding:0;border:0;cursor:pointer}
+.md-ilist .mt-ov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(2,6,24,.45);opacity:0;transition:opacity .15s}
+.md-ilist .mt-btn:hover .mt-ov,.md-ilist .mt-btn:focus-visible .mt-ov{opacity:1}
+.md-ilist .mt-btn:focus-visible{outline:2px solid var(--border-focus);outline-offset:1px}
+.md-ilist .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.md-name-in{width:100%;min-width:0;margin:-2px -6px;padding:2px 6px;border:1px solid transparent;border-radius:6px;background:none;font:600 14px/20px var(--f-ui);color:var(--text-primary);text-overflow:ellipsis}
+.md-name-in:hover{border-color:var(--border-base)}
+.md-name-in:focus{border-color:var(--primary);outline:none;background:#fff}
+.md-ilist .t>span{font-size:12px;font-weight:600;color:var(--text-muted)}
+.md-ilist .role-pill{right:48px}
+.md-ilist .md-more{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0}
+.md-more-pop{position:absolute;right:8px;top:calc(100% - 6px);z-index:20;width:230px}
+/* details modal */
+.modal.mdd{width:min(560px,94vw)}
+.modal.mdd .m-head .r{display:flex;align-items:center;justify-content:space-between;gap:12px}
+:is(.modal.mdd,.modal.sd-modal) .mdd-r{display:flex;align-items:center;gap:10px}
+.mdd-body{display:flex;flex-direction:column;gap:16px;padding:4px 0 8px;max-height:min(60vh,520px);overflow:auto}
+.mdd-body .inp{height:38px;padding:8px 12px;box-sizing:border-box}
+.mdd-body .ta{padding:8px 12px;font-size:14px;line-height:20px;border-radius:6px}
+
+/* Landing page preview layers (Figma 4006:954, 1920×1080 frame). --fu = one Figma px on the kiosk canvas */
+.md-k{--fu:calc(var(--u) * 0.557292)}
+.md-k .md-img{object-position:50% 42%}
+.mdk-top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--fu) * 32) calc(var(--fu) * 40);background:url(../md-assets/topbar-dark.png) center/100% 100% no-repeat;pointer-events:none}
+.mdk-logo{display:block;height:calc(var(--fu) * 48);width:auto;max-width:calc(var(--fu) * 300);object-fit:contain}
+.mdk-lang{display:flex;align-items:center;gap:calc(var(--fu) * 12);height:calc(var(--fu) * 72);padding:0 calc(var(--fu) * 20) 0 calc(var(--fu) * 24);box-sizing:border-box;border:calc(var(--fu) * 1.5) solid #fff;border-radius:9999px;background:rgba(255,255,255,.8);backdrop-filter:blur(calc(var(--fu) * 12));box-shadow:0 calc(var(--fu) * 4) calc(var(--fu) * 12) rgba(2,6,24,.12)}
+.mdk-lang>img:first-child{width:calc(var(--fu) * 32);height:calc(var(--fu) * 32)}
+.mdk-lang>img:last-child{width:calc(var(--fu) * 24);height:calc(var(--fu) * 24)}
+.mdk-lang span{font:700 calc(var(--fu) * 24)/1 "Noto Sans",var(--f-kiosk);color:#020618}
+.mdk-lang span.zh{font-family:"Noto Sans SC",var(--f-kiosk)}
+.md-k .md-cta{font-family:"Noto Sans SC",var(--f-kiosk)}
+/* Landing page style: fields grouped under Button and Page */
+.pg-grp{gap:12px}
+.md-pages .me-body{padding-top:20px}
+.md-pages .pg-grp .label{text-transform:none;letter-spacing:0;font:700 12px/16px var(--f-ui);color:var(--text-muted)}
+.md-pages .pg-grp .inp{color:var(--text-primary)}
+.md-pages .pg-grp .fgrp .fhead label.label{font:700 12px/16px var(--f-ui)!important;color:var(--text-muted)!important;text-transform:none!important;letter-spacing:0!important}
+/* language sheet sizes to its options (was forced to the button's width, so options spilled out) */
+.lang-dd.kl .kl-sheet.lang-list{width:max-content;min-width:100%;left:auto;right:0}
+.lang-dd.kl .kl-opt{width:100%;box-sizing:border-box}
+/* Exhibition logo on media / transition pages and the map kiosk */
+.mdk-logo-abs{position:absolute;z-index:5;top:calc(var(--fu) * 32);left:calc(var(--fu) * 40)}
+.mdk-logo-abs.p-top-right{left:auto;right:calc(var(--fu) * 40)}
+.mdk-logo-abs.p-bottom-left{top:auto;bottom:calc(var(--fu) * 32)}
+.mdk-logo-abs.p-bottom-right{top:auto;bottom:calc(var(--fu) * 32);left:auto;right:calc(var(--fu) * 40)}
+.k-logo.k-logo-img{width:auto;height:calc(var(--u) * 26.75);background:none;border:0;padding:0;box-shadow:none;object-fit:contain;display:block}
+
+/* ===== Modal scrolling (every modal): the rounded box never scrolls as a whole.
+   Header and footer stay put; only the middle scrolls, inside the box, with its scrollbar inset from the edge. ===== */
+.scrim>.modal{clip-path:inset(0 round 24px)}
+.scrim>.modal:has(>.m-head):has(>.m-foot){display:flex;flex-direction:column;overflow:hidden;max-height:calc(100vh - 48px)}
+.scrim>.modal:has(>.m-head):has(>.m-foot)>.m-head,.scrim>.modal:has(>.m-head):has(>.m-foot)>.m-foot{flex:none}
+.scrim>.modal:has(>.m-head):has(>.m-foot)>:not(.m-head):not(.m-foot){flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-right:-14px;padding-right:14px;scrollbar-width:thin}
+
+/* Page editors: no boxed groups. Sections sit on the page, separated by headings and spacing only. */
+.md-pages .pg-ttl{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.md-pages .txgrp,.md-pages .pg-grp{padding:0;border:0;border-radius:0;background:none;gap:12px}
+.md-pages .txgrp-st{padding:0;background:none;border-radius:0}
+.md-pages .txgrp+.txgrp,.md-pages .md-layout+.txgrp{margin-top:12px}
+.md-pages .txgrp-k{font:700 14px/20px var(--f-ui);letter-spacing:0;text-transform:none;color:var(--text-primary)}
+.md-pages .me-body{gap:20px}
+.pg-textrow{align-items:flex-end}
+.md-pages .pg-grp .fcol>label.label{font:700 12px/16px var(--f-ui);color:var(--text-muted)}
+/* Transition / Media page editors follow the Landing page rules */
+.md-pages .txgrp .label{text-transform:none;letter-spacing:0;font:700 12px/16px var(--f-ui);color:var(--text-muted)}
+.pg-layoutrow{gap:24px;align-items:flex-start}
+.pg-layoutrow .fcol{display:flex;flex-direction:column;gap:8px}
+.pg-layoutrow .md-layout .tseg{margin:0}
+.md-pages .txgrp .frow{align-items:flex-end}
+.work>aside.panel .fcl{box-sizing:border-box;height:38px;min-height:38px;border-radius:6px}/* colour field in text-style rows: same 38px standard */
+/* title row component: divider back under it */
+.md-pages .pg-ttl{border-bottom:1px solid var(--border-base);padding-bottom:12px}
+.pg-txs{display:flex;flex-direction:column;gap:12px}
+.pg-txs .txs{display:flex;flex-direction:column;gap:12px}
+.md-pages .pg-txs .frow{align-items:flex-end}
+
+/* Text style section in the Thematic / Collections Wall drawers (same controls as Moving Display) */
+.ts-grp{padding:0;border:0;background:none;gap:12px}
+.ts-grp .txgrp-k{font:700 14px/20px var(--f-ui);letter-spacing:0;text-transform:none;color:var(--text-primary)}
+.ts-grp .label,.work>aside.panel .pg-txs .label{text-transform:none;letter-spacing:0;font:700 12px/16px var(--f-ui);color:var(--text-muted)}
+.ts-ctl .frow,.work>aside.panel .pg-txs .frow{align-items:flex-end}
+.ts-ctl .fcol{position:relative}
+.hs-empty .hs-add{margin-top:12px}
+/* floating copies of stage menus */
+.pop.pop-anchor{visibility:hidden;pointer-events:none}
+.pop.pop-float{z-index:300;transform:none;animation:none}
+
+/* No scrollbars on the preview stage; move around with the toolbar's Pan tool */
+.pc-shell>.stage{overflow:hidden!important;scrollbar-width:none}
+.pc-shell>.stage::-webkit-scrollbar{display:none}
+.cc-tb .cc-tbi.on{background:#c4dfe4;color:#2a7f8f}
+.cc-tb .cc-tbi:disabled{opacity:.4;cursor:not-allowed;background:none}
+.pc-shell.panning>.stage,.pc-shell.panning>.md-stage,.pc-shell.panning>.gal-stage,.pc-shell.panning>.stage-scene{cursor:grab}
+.pc-shell.panning.grabbing>*{cursor:grabbing!important;user-select:none}
+/* hotspot list rows = media sequence rows */
+.hs-list .hs-irow{padding-right:52px}
+.hs-list .hs-n{font:600 14px/20px var(--f-ui);color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-list .hs-n.untitled{color:var(--text-muted);font-style:italic;font-weight:500}
+.hs-list .hs-ti{display:grid;place-items:center;width:100%;height:100%;background:#eef4f6}.hs-list .hs-ti img{width:20px;height:20px}
+.hs-list li.over .md-irow{border-color:var(--primary)}
+.hs-list li.dragging{opacity:.45}
+.hs-list .tree-sub{margin:6px 0 0 44px}
+.hs-list .md-more{top:28px}.hs-list .md-more-pop{top:50px}
+/* Map editor headers */
+.vd-edit>.me-tabs{padding:16px 24px 0}
+.vd-edit>.me-head .pg-ttl{width:100%}
+.work>aside.panel .hs-name{gap:10px}
+.vd-edit>.me-head{display:flex;flex-direction:column;gap:12px}
+/* name fields truncate with an ellipsis when too long (full name on hover) */
+#f-name,.md-name-in,#md-name,.hs-name input{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+
+/* View Details side panel header = Edit hotspot header (same title size, language button, button, spacing) */
+.vd-edit>.me-head .pg-ttl{border-bottom:0;padding:0;margin:0;min-height:34px}
+.vd-edit>.me-head .pg-ttl h3{font:700 20px/28px var(--f-ui);padding:3px 0}
+.vd-edit .vd-back .ti img{transform:rotate(180deg)}
+.vd-edit .vd-back>img:last-child{display:none}
+.vd-edit>.me-head{gap:10px}
+
+/* Side panel dropdowns never push their chevron out: fields keep a minimum width and rows wrap
+   in narrow panels; the value text truncates, the chevron stays fixed at the right */
+.work>aside.panel .pg-txs .frow,.work>aside.panel .ts-ctl .frow{flex-wrap:wrap}
+.work>aside.panel .pg-txs .fcol.grow,.work>aside.panel .ts-ctl .fcol.grow{flex:1 1 110px;min-width:110px}
+.work>aside.panel .pg-txs .fcol:has(.fcl),.work>aside.panel .ts-ctl .fcol:has(.fcl){flex:1 1 120px;min-width:120px}
+.work>aside.panel .fss{min-width:0;max-width:100%;box-sizing:border-box}
+.work>aside.panel .fss .v{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.work>aside.panel .fss img,.work>aside.panel .fss .u{flex:none}
+.work>aside.panel .fcol.grow .fss{width:100%}
+/* no number counts on side panel tabs (Hotspots, Media Sequence, Media Items…) */
+.ptabs .cnt{display:none}
+.vd-tabs button:disabled{opacity:1;cursor:default}
+.work:has(>.dcanvas)>aside.vd-edit{height:var(--cc-h,auto);max-height:var(--cc-h,none);min-height:0;align-self:start;display:flex;flex-direction:column;overflow:hidden}
+.work:has(>.dcanvas)>.dcanvas{align-self:start}
+.vd-edit>.me-scroll{flex:1;min-height:0;overflow:auto}
+
+/* Always reserve the page scrollbar's space so pages that do / don't scroll don't shift sideways */
+html{scrollbar-gutter:stable}
+/* Playback toggle (Loop / Action-triggered) in the Moving Display Preview canvas header, left of the ⋮ */
+.cc-head .cc-acts:has(.md-pb){display:flex;align-items:center;gap:8px}
+.cc-head .md-pb{flex:none}
+/* Catalogue landing: the Section Cards grid at page size (Figma 8391:46671, 24px gap) */
+.ch-secs{grid-template-columns:repeat(auto-fill,256px)}/* Catalogue cards keep their Figma size (256 x 242), never stretch to the page */
+.ch-secs .as-card{height:242px}
+
+/* kiosk language picker (.kl component on the landing page top bar) */
+.mdk-top .mdk-kl{pointer-events:auto}
+.md-k .lang-dd.kl.mdk-kl .kl-sheet{z-index:6}
+.md-k .lang-dd.kl.kl-k{--klu:var(--fu)}
+.cc-stage .md-cta[data-act],.md-stage .md-cta[data-act]{cursor:pointer}
+/* Add Section (returning users): heading, count and ✕ on one line, no top bar */
+.as-hrow{display:flex;align-items:center;gap:12px;align-self:stretch}
+.as-hrow h3{flex:1;min-width:0}
+.as-hrow .ax-x{flex:none;margin:-4px -6px -4px 0}
+/* Layout Templates page: horizontal cards, one per row. Art on the left; title on top; then
+   Use cases | Accepted media | Limits | note + See an example as columns */
+.xl-grid{grid-template-columns:1fr;gap:16px}
+.xl-card{flex-direction:row;align-items:stretch}
+.xl-card .xl-hero{flex:none;width:280px;height:auto;min-height:200px}
+.xl-card .xl-art{width:210px;height:106px}.xl-card .xl-art .as-art{zoom:.71}
+.xl-card .xl-hero .xt-back{width:190px;height:98px}
+.xl-card .xl-b{flex:1;min-width:0;gap:16px;padding:20px 24px}
+.xl-card .xl-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;column-gap:28px;row-gap:12px;align-items:start}
+.xl-card .xl-in>:nth-child(1){grid-column:1;grid-row:1/3}
+.xl-card .xl-in>:nth-child(2){grid-column:2;grid-row:1/3}
+.xl-card .xl-in>:nth-child(3){grid-column:3;grid-row:1}
+.xl-card .xl-in>:nth-child(4){grid-column:3;grid-row:2}
+.xl-card .xl-in>.xt-note{grid-column:4;grid-row:1;margin:0}
+.xl-card .xl-in>.xl-f{grid-column:4;grid-row:2;align-self:end;margin:0}
+@media (max-width:1280px){.xl-card .xl-in{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto}
+  .xl-card .xl-in>.xt-note{grid-column:1/-1;grid-row:3}.xl-card .xl-in>.xl-f{grid-column:1/-1;grid-row:4;justify-content:flex-end}.xl-card .xl-in>.xl-f .btn{width:auto}}
+@media (max-width:860px){.xl-card{flex-direction:column}.xl-card .xl-hero{width:auto;min-height:150px}
+  .xl-card .xl-in{grid-template-columns:1fr}.xl-card .xl-in>*{grid-column:1!important;grid-row:auto!important}.xl-card .xl-in>.xl-f .btn{width:100%}}
+/* Preview canvas fills its card's width (no window-height cap), so the local preview matches the
+   artifact viewer, where 100vh is the whole page height and the cap never applied */
+.canvas,.work>.panel.canvas{--cc-stage-h:100000px}
+/* Moving Display canvas: no "Item x of y" line above the preview (the row only held that label
+   and the hidden upload input, which still works while hidden) */
+.canvas .cc-tools:has(>.cc-pglabel){display:none}
+/* canvas subtitle row: hint and buttons stay on one line (long hints truncate) */
+.pc-shell>.cc-tools{flex-wrap:nowrap}
+.pc-shell>.cc-tools>.hint{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-shell>.cc-tools>.tools{flex:none;flex-wrap:nowrap}
+/* Media sequence: image Duration in the row More menu (type the seconds in the pill) */
+.md-dur-opt{cursor:default}
+.md-dur-opt .dl{flex:1}
+.dur-pill{display:inline-flex;align-items:center;gap:2px;height:26px;padding:0 10px;border-radius:999px;background:var(--surface-muted,#f1f5f9);border:1px solid transparent;font:600 12px/16px var(--f-ui);color:var(--text-primary);cursor:text}
+.dur-pill:focus-within{border-color:var(--primary-strong,#3a94a4);background:#fff}
+.dur-pill input{width:3ch;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:right;outline:none;-moz-appearance:textfield}
+.dur-pill input::-webkit-outer-spin-button,.dur-pill input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+/* Interactive Map › Edit hotspot: header matches the Moving Display page header (title left, language right, rule below) */
+.me-head>.pg-ttl.hs-ttl{width:100%;margin-bottom:0}
+/* Interactive Map canvas has no page dropdown: keep Upload map / Add hotspot on the right */
+.cc-tools>.tools{margin-left:auto}
+/* Interactive Map: action buttons live in the canvas header next to ⋮; an empty tools row takes no space */
+.cc-head .cc-acts:has(>.tools){display:flex;align-items:center;gap:8px}
+.cc-head .cc-acts>.tools{display:flex;gap:8px;margin:0}
+.cc-tools:empty{display:none}
+
+/* Language Button / Picker on kiosk canvases (langDd size:'kiosk'): same component, measured in canvas units.
+   --klu = one canvas unit, --k = Small-variant multiplier set inline. Placement classes only position it. */
+.lang-dd.kl.kl-k{--klu:var(--u);font-family:var(--f-kiosk)}
+.kl-btn[aria-hidden="true"]{cursor:default}
+.lang-dd.kl.k-lang{position:absolute;right:calc(var(--u) * 26.75);top:calc(var(--u) * 26.75);z-index:5}
+.lang-dd.kl.k-lang .kl-sheet{z-index:6}
+.kscene.lp-top-right .lang-dd.kl.k-lang{right:auto;left:calc(var(--u) * 20)}
+.kscene.lp-top-right .lang-dd.kl.k-lang .kl-sheet{left:0;right:auto}
+.lang-dd.kl.l3-lang{position:absolute;right:calc(var(--u) * 16);top:calc(var(--u) * 16);z-index:5}
+.lang-dd.kl.td-kl{position:absolute;z-index:6;top:calc(var(--u) * 17.83);right:calc(var(--u) * 22.29)}
+
+/* Add hotspot ⇄ Cancel keeps one width (both labels share a grid cell) so the header never shifts */
+.add-hs-btn{display:inline-grid;justify-items:center}
+.add-hs-btn>span{grid-area:1/1}
+.add-hs-btn>span:not(.on){visibility:hidden}
+
+/* View Details entry row (Figma IM/Row/View Details Entry 9399:55846) — hotspot panel footer */
+.vd-entry{display:flex;align-items:center;gap:10px;width:100%;height:52px;padding:10px 12px;border:1px solid var(--border-base);border-radius:8px;background:#fff;cursor:pointer;font:500 14px/20px var(--f-ui);color:var(--text-primary);text-align:left}
+.vd-entry:hover{background:var(--slate-100)}
+.vd-entry:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px}
+.vd-entry .vde-ic{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:8px;background:#e0f5f7}
+.vd-entry .vde-ic img{width:18px;height:18px}
+.vd-entry .vde-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vd-entry>img{flex:none;width:16px;height:16px}
+/* Panel title line (.pg-ttl stroke): no white padding band under the line.
+   Fixed header (Hotspot Panel): the header ends at the stroke, so content scrolls right up to it; the resting gap lives in the scroll body.
+   Title row inside the scroll (Page styles, Moving Display + Interactive Map): 12px under the line, same as the Hotspot Panel. */
+.me .me-head:has(>.pg-ttl:last-child){padding-bottom:0}
+.me .me-head:has(>.pg-ttl:last-child)+.me-scroll>.me-body{padding-top:12px}
+.md-pages .me-body>.pg-ttl+.pg-grp{margin-top:-8px}
+.im-pages.md-pages .me-body>.pg-ttl+.pg-grp{margin-top:-10px}
+/* Hotspot Full View header = Hotspot Panel header (16px title, Language button, line under, content scrolls up to the line) */
+.vd-edit>.me-head .pg-ttl.hs-ttl{border-bottom:1px solid var(--border-base);padding:0 0 12px;margin:0;min-height:0}
+.vd-edit>.me-head .pg-ttl.hs-ttl h3{font:700 16px/24px var(--f-ui);padding:0}
+/* Back to Hotspot Preview row (Figma 9459:59939) */
+.vd-backrow .vde-ic img{width:16px;height:16px}
+/* Upload modal hugs the chosen file (no empty width around a single Uploader Square) */
+.modal.am-modal:has(.am-done){width:fit-content;max-width:min(960px,100%)}
+/* Hotspot Full View canvas card = map Preview canvas card (.pc-shell) box for box, so the preview never jumps or resizes
+   when switching between Edit hotspot and Hotspot Full View: same padding, 40px header row, 1px-framed 16:9 stage, 46px footer row. */
+.work>.panel.dcanvas{padding:8px 40px 12px;gap:12px}
+.work>.panel.dcanvas>.hd{height:40px;flex:none}
+.work>.panel.dcanvas>.hd h2{font:700 18px/22px var(--f-ui);margin:0}
+.work>.panel.dcanvas>.hd .hint{margin:0;font-size:12px;line-height:16px}
+.work>.panel.dcanvas>.vd-prev{margin:1px;width:calc(100% - 2px);box-shadow:0 0 0 1px var(--border);border-radius:23px;flex:none}
+.work>.panel.dcanvas>.cc-foot{min-height:46px;margin:0;display:flex;align-items:center}
+.us-sq{text-transform:none;letter-spacing:normal}
+/* Tooltip: one style everywhere (js/31-tooltip.js), same as the canvas Help tooltip .cc-tip */
+.ui-tip{position:fixed;z-index:9999;width:max-content;max-width:260px;padding:8px 12px;border-radius:8px;background:var(--slate-900,#0f172b);color:#fff;font:500 12px/16px var(--f-ui);text-align:left;text-transform:none;letter-spacing:normal;white-space:normal;overflow-wrap:anywhere;box-shadow:0 8px 16px -6px rgba(2,6,24,.25);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s ease,transform .15s ease,visibility .15s;pointer-events:none}
+.ui-tip.up{transform:translateY(4px)}
+.ui-tip.on{opacity:1;visibility:visible;transform:none}
+.ui-tip-a{position:absolute;left:var(--ax,50%);bottom:100%;margin-left:-5px;border:5px solid transparent;border-bottom-color:var(--slate-900,#0f172b)}
+.ui-tip.up .ui-tip-a{bottom:auto;top:100%;border-bottom-color:transparent;border-top-color:var(--slate-900,#0f172b)}
+.role-pill[data-rtip]::after,.ptabs .ptab-tip::after{content:none!important;display:none!important}
+/* Base map › Map image: remove button only on hover / keyboard focus */
+.impg-map .us-x{opacity:0;transition:opacity .15s ease,background .15s}
+.impg-map .us-sq:hover .us-x,.impg-map .us-sq:focus-within .us-x{opacity:1}
+
+/* ===== Uploader drop zone — ONE look everywhere (Figma Uploader Square, Hover state 8489:802; js/30 upDrop / upBtn / upIco) =====
+   Placements may only set size and position. Legacy drop areas (.drop, .as-drop, .as2-drop, .ax-up, .tile.file) share the look. */
+:root{--up-bg:#edf7f8;--up-bg-over:#dcf0f2;--up-line:#226672;--up-fg:#226672;--up-hint:#62748e;--up-shadow:0 2px 4px rgba(58,102,114,.12)}
+.up-dz,.drop,.as-drop,.as2-drop:not(.up-loading):not(.up-done),.ax-up:not(.has),.tile.file:not(.picked){background:var(--up-bg);border:1.5px dashed var(--up-line);border-radius:16px;box-shadow:var(--up-shadow);color:var(--up-fg);cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.up-dz:hover,.drop:hover,.as-drop:hover,.as2-drop:not(.up-loading):not(.up-done):hover,.ax-up:not(.has):hover,.tile.file:not(.picked):hover{background:var(--up-bg-over);border-color:var(--up-line)}
+.up-dz.over,.drop.over,.as-drop.over,.as2-drop.over,.ax-up.over,.tile.file.over{background:var(--up-bg-over);border-style:solid;border-color:#3a94a4}
+.up-dz:focus-visible,.drop:focus-visible{outline:2px solid var(--border-focus,#3a94a4);outline-offset:2px}
+.up-dz{width:184px;height:160px;box-sizing:border-box;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;font-family:var(--f-ui);text-transform:none;letter-spacing:normal}
+.up-dz-ic{flex:none;width:48px;height:48px;border-radius:999px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.up-dz-ic img{width:24px!important;height:24px!important;margin:0!important}
+.up-dz-ic.lg{width:64px;height:64px}.up-dz-ic.lg img{width:32px!important;height:32px!important}
+.up-dz-t,.drop h3,.as-drop b,.as2-dc b,.ax-up-t b,.tile.file .idle{font:600 12px/normal var(--f-ui);color:var(--up-fg);text-transform:none;letter-spacing:normal}
+.up-dz-t{max-width:150px}
+.up-dz-f,.drop .hint,.as-drop small,.as2-dc small,.ax-up-t span,.tile.file .label{font:500 11px/normal var(--f-ui);color:var(--up-hint);padding-top:2px;text-transform:none;letter-spacing:normal}
+.drop h3{font-size:16px;line-height:24px;font-weight:700}
+/* compact one-line version for small form fields */
+.up-dz.sm{width:100%;height:auto;min-height:44px;flex-direction:row;justify-content:flex-start;gap:10px;padding:6px 12px 6px 6px;border-radius:12px;text-align:left}
+.up-dz.sm .up-dz-ic{width:32px;height:32px}.up-dz.sm .up-dz-ic img{width:18px!important;height:18px!important}
+.up-dz.sm .up-dz-t{max-width:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* placements: size only */
+.up-dz.am-dz{align-self:center}
+.up-dz.md-dz,.up-dz.impg-dz{width:100%}
+/* Toggle text style — every switch label (switchEl / .swt) uses the list subtitle style
+   (Hotspot / media list "Image"): Nunito 12px/16px semibold, muted #62748E, sentence case, no letter spacing */
+:root{--toggle-text:600 12px/16px var(--f-ui)}
+.swt.swt>span:not(.sw){font:var(--toggle-text);color:var(--text-muted,#62748e);text-transform:none;letter-spacing:normal}
+/* Edit Hotspot Details entry = the panel's main CTA: teal fill, white text and chevron; icon keeps its white tile */
+.vd-entry:not(.vd-backrow){background:var(--brand-base);border-color:var(--brand-base);color:var(--brand-on-brand)}
+.vd-entry:not(.vd-backrow):hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+.vd-entry:not(.vd-backrow):active{background:var(--brand-active);border-color:var(--brand-active)}
+.vd-entry:not(.vd-backrow){padding-left:16px}
+.vd-entry:not(.vd-backrow) .vde-t{font-weight:700}
+.vd-entry:not(.vd-backrow)>img{filter:brightness(0) invert(1)}
+.vd-entry .vde-go{flex:none;width:28px;height:28px;border-radius:8px;background:#fff;color:var(--brand-base);display:grid;place-items:center;transition:transform .15s ease}
+.vd-entry:not(.vd-backrow){padding-right:12px}
+.vd-entry:hover .vde-go{transform:translateX(2px)}
+/* Hotspot panel footer: two page buttons (Figma 9974:66715) — ‹ Hotspot List (previous page) · Full View › (next page).
+   Equal width, 18px apart, 52px tall, teal-500 #48A0B1 fill, 8px radius, 18px side padding, 14px/20px medium white text (same as the Back to Hotspot Preview row), 16px white chevron 10px from the text. */
+.pg-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:100%}/* two equal halves, even with one button */
+.pg-btn{flex:1 1 0;min-width:0;box-sizing:border-box;height:52px;display:flex;align-items:center;gap:10px;padding:10px 18px;border:0;border-radius:8px;background:var(--color-teal-500,#48a0b1);color:#fff;font:500 14px/20px var(--f-ui);cursor:pointer;transition:background .15s ease}
+.pg-btn.next{justify-content:flex-end}
+.pg-btn>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.pg-btn.next>span{text-align:right}
+.pg-btn>img{flex:none;width:16px;height:16px}
+.pg-btn.prev>img{transform:scaleX(-1)}
+.pg-btn:hover{background:var(--brand-base)}
+.pg-btn:active{background:var(--brand-hover)}
+.pg-btn:focus-visible{outline:2px solid var(--border-focus,#3a94a4);outline-offset:2px}
+/* Page buttons: the label sits in the true centre of the whole button; the chevron is pinned 16px from its edge
+   and the label keeps clear of it on both sides (16 + 16 + 6px), so the centring never shifts. */
+.pg-btn,.pg-btn.next{position:relative;justify-content:center;height:40px;padding:10px 38px}
+.pg-btn>span,.pg-btn.next>span{flex:0 1 auto;text-align:center}
+.pg-btn>img{position:absolute;top:50%;margin-top:-8px}
+.pg-btn.prev>img{left:16px}.pg-btn.next>img{right:16px}
+.pg-nav.one{grid-template-columns:minmax(0,1fr)}/* a lone page button (Full View › Hotspot Panel) spans the footer */
+/* 3D hotspot media: <model-viewer> fills its media slot on a soft neutral backdrop */
+model-viewer.mv{display:block;width:100%;height:100%;min-height:160px;background:radial-gradient(circle at 50% 40%,#fff,#e2e8f0);--poster-color:transparent}
+/* Full View canvas, 3D hotspot: the model's 3D environment fills the whole canvas edge to edge, on a dark stage so the white title and pills stay readable */
+.l3-stage .media.is-3d{inset:0;border-radius:inherit;overflow:hidden;z-index:0;pointer-events:auto;cursor:grab}/* drag to turn the model, scroll to zoom */
+.l3-stage .media.is-3d:active{cursor:grabbing}
+.l3-stage .media.is-3d model-viewer.mv{width:100%;height:100%;min-height:0;background:radial-gradient(circle at 50% 45%,#334155,#0f172b 75%)}
+/* Detail Hotspot Canvas: the shared canvas toolbar sits under the canvas like every template; the hint stays on its left */
+.work>.panel.dcanvas>.cc-bot{min-height:46px}
+/* Artefact panel (kiosk drawer), Figma Drawer Media=Video 4436:172337.
+   (The centre play button was replaced by the autoplaying video + transport bar, see .kvc below.) */
+/* Image ↔ colour block join (every media type): the media feathers out at the bottom and the overlay's blur starts higher,
+   so the preview image melts into the teal block instead of stopping on a hard line (Figma Drawer Overlay, backdrop blur 12). */
+.kd-media{-webkit-mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.55) 84%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.55) 84%,transparent 100%)}
+.kd-ov{-webkit-mask-image:linear-gradient(180deg,transparent 22%,#000 46%);mask-image:linear-gradient(180deg,transparent 22%,#000 46%)}
+/* Kiosk video transport bar (Figma Video Controls 4415:172777). Sizes in --u: 1u = 1.794 Figma px (1920px scene = 1070u). */
+.kvc{position:absolute;display:flex;align-items:center;gap:calc(var(--u) * 13.38);height:calc(var(--u) * 40.13);padding:0 calc(var(--u) * 13.38);box-sizing:border-box;border-radius:calc(var(--u) * 17.84);background:rgba(36,36,36,.44);z-index:3}
+.kvc-b{flex:none;width:calc(var(--u) * 22.3);height:calc(var(--u) * 22.3);padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.kvc-b img{width:78%;height:78%;object-fit:contain}
+.kvc.muted [data-kv="vol"]{opacity:.55}
+.kvc-t{position:relative;flex:1;min-width:0;height:calc(var(--u) * 6.22);border-radius:9999px;background:#45556c;cursor:pointer}
+.kvc-t i{position:absolute;left:0;top:0;bottom:0;border-radius:9999px;background:#48a0b1}
+.kvc-t b{position:absolute;top:50%;width:calc(var(--u) * 19.33);height:calc(var(--u) * 19.33);border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+/* panel (minimised): 728 x 72, 36px in from each side, its bottom 10px above the bottom of the media. It sits in the flow straight after
+   .kd-media and is pulled up over it, so it stays on the media even when the media shrinks to fit a short panel */
+.kd>.kvc.min{position:relative;flex:none;width:calc(var(--u) * 405.8);margin:calc(var(--u) * -45.7) 0 calc(var(--u) * 5.57) calc(var(--u) * 20.07)}
+/* full screen (maximised): title top centred, captions + 1395px bar at the bottom */
+.kv-full{position:absolute;inset:0;background:#020618}
+.kv-full>video,.kv-full>img,.kv-full>svg{width:100%;height:100%;object-fit:cover;display:block}
+.kv-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,0) 34.615%,rgba(0,0,0,0) 70%,rgba(0,0,0,.8) 100%)}
+.kv-ttl{position:absolute;left:50%;top:calc(var(--u) * 48.5);transform:translateX(-50%);width:calc(var(--u) * 548);text-align:center;font:700 calc(var(--u) * 35.67)/1.2 var(--f-kiosk);color:#fff}
+.kv-foot{position:absolute;left:calc(var(--u) * 41.8);right:calc(var(--u) * 41.8);bottom:calc(var(--u) * 35.67);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u) * 19.5)}
+.kv-cap{font:500 calc(var(--u) * 17.84)/1.2 var(--f-kiosk);color:#cad5e2;text-align:center}
+.kv-foot>.kvc.max{position:relative;width:calc(var(--u) * 777.6)}
+.kv-foot>.kvc.max .kvc-b{width:calc(var(--u) * 26.76);height:calc(var(--u) * 26.76)}
+/* Full View › Info Hotspots list: same rows as the Hotspot List, full panel width */
+.l3-info>.hs-list{width:100%;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.l3-info>.hs-list>li,.l3-info>.hs-list .hs-irow{width:100%;box-sizing:border-box}
+/* Info Hotspot, Figma 4416:171531 (96 x 96 at 1920 = 53.5u). Halo 85.76 at 5.15, orb 49.74 at 23.16, "?" Noto Sans Bold 34 */
+.imk.ifh{width:calc(var(--u) * 53.51)}
+.imk.ifh .ifh-halo{position:absolute;left:5.36%;top:5.36%;width:89.34%;height:89.34%;right:auto;bottom:auto;max-width:none;pointer-events:none}
+.imk.ifh .ifh-orb{position:absolute;left:24.13%;top:24.13%;width:51.81%;height:51.81%;box-sizing:border-box;border-radius:50%;border:calc(var(--u) * .67) solid #fff;background:radial-gradient(circle at 50% 50%,#3b94a3 0%,#317884 100%);box-shadow:0 0 calc(var(--u) * 4.78) rgba(157,180,240,.4);pointer-events:none}
+.imk.ifh>b{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(var(--u) * 18.96)/1 var(--f-kiosk);color:#fff;pointer-events:none}
+.imk.ifh.on .ifh-halo{filter:brightness(1.25)}/* selected: brighter halo, no extra outline */
+/* Hotspot Info Card (Figma 4415:172837): no outline stroke, 12/24/24 padding, borderless glass tail */
+.icard .card{border:0;padding:calc(var(--u) * 6.946) calc(var(--u) * 13.892) calc(var(--u) * 13.892)}
+.icard .tail{display:block;left:calc(var(--u) * 31.25);width:calc(var(--u) * 20.83);height:calc(var(--u) * 11.7);clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)),linear-gradient(rgba(2,6,24,.6),rgba(2,6,24,.6))}/* no backdrop blur: Chrome blurs the whole box, not the triangle */
+/* Full View info hotspots: hand cursor, drag to move (like the map hotspots) */
+.l3-stage [data-ihdrag]{cursor:pointer;touch-action:none}
+.l3-stage [data-ihdrag].dragging{cursor:grabbing;z-index:9!important}
+.l3-stage [data-ihdrag].dragging .imk{transform:translate(-50%,-50%) scale(1.08);transition:none;animation:none}
+/* Full View pictures sit 30% smaller in the frame so the whole artefact shows (editor canvas + kiosk preview).
+   Info hotspot positions stay % of the frame, the same in both. */
+.l3-stage .media:not(.is-3d)>img,.k-layer .media>img{transform:scale(.7)}
+/* View Details ⇄ Full View page transition (js/26): simple fade out, fade in */
+::view-transition-old(root){animation:vt-fade-out .35s ease both}/* old page fades out while the new one fades in; */
+::view-transition-new(root){animation:vt-fade-in .35s ease both}/* parts that don't change (sidebar, header) stay steady */
+@keyframes vt-fade-out{to{opacity:0}}
+@keyframes vt-fade-in{from{opacity:0}}
+.l3-stage .stg-close,.vd-prev .k-back{cursor:pointer}/* closes the Full View, back to the Hotspot Panel */
+/* Gesture hint bar (Figma Instructions 4426:172690 / 4426:172704), 1u = 1.794 Figma px */
+.kh{display:inline-flex;align-items:center;gap:calc(var(--u) * 6.69);padding:calc(var(--u) * 6.69) calc(var(--u) * 13.38) calc(var(--u) * 6.69) calc(var(--u) * 11.15);border-radius:9999px;background:rgba(255,255,255,.8);border:calc(var(--u) * .84) solid rgba(255,255,255,.6);backdrop-filter:blur(calc(var(--u) * 6.69));-webkit-backdrop-filter:blur(calc(var(--u) * 6.69));box-shadow:0 calc(var(--u) * 2.23) calc(var(--u) * 6.69) rgba(2,6,24,.12);overflow:hidden;white-space:nowrap;font:400 calc(var(--u) * 13.38)/1.2 var(--f-kiosk);color:#020618}
+.kh-i{display:inline-flex;align-items:center;gap:calc(var(--u) * 4.46)}
+.kh-ic{position:relative;flex:none;width:calc(var(--u) * 15.61);height:calc(var(--u) * 15.61)}
+.kh-ic img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.kh-ic.rot img{left:11.91%;top:8.33%;width:76.18%;height:83.34%}
+.l3-stage .stg-foot{gap:0}
+.kh-foot{position:absolute;left:50%;bottom:calc(var(--u) * 18);transform:translateX(-50%);z-index:5}
+/* Canvas info card = Figma Hotspot Info Card 4416:1100 exactly: same gap as the visitor card, no Delete row, body hugs its text */
+.ecard .card{gap:calc(var(--u) * 6.946)}
+.ecard .ec-body{min-height:0;overflow:hidden;display:block;field-sizing:content}
+.ecard .ec-title,.ecard .ec-body{caret-color:#fff}
+/* Full View header: title and EN button share the × button's centre line (16u top + 45u/2 = 38.5u) */
+.l3-stage .stg-title{top:calc(var(--u) * 38.5);transform:translateY(-50%)}
+.l3-stage .lang-dd.kl.l3-lang{top:calc(var(--u) * 38.5);transform:translateY(-50%)}
+/* Edit text on the preview canvas (js/32): text cursor on hover, one 1.5px stroke + "Text" tag when selected / editing */
+.cte-hov,.cte-on,.cte-editing{cursor:text!important}
+.cte-editing{outline:none;caret-color:currentColor;-webkit-user-select:text;user-select:text}
+.cte-box{position:fixed;z-index:900;pointer-events:none;border:1.5px solid var(--primary-strong);border-radius:6px;box-sizing:border-box}
+.cte-editing.cte-own{caret-color:transparent}
+.cte-caret{position:absolute;width:2px;border-radius:1px;animation:ctecaret 1.06s infinite}.cte-caret[hidden]{display:none}
+@keyframes ctecaret{0%,55%{opacity:1}56%,100%{opacity:0}}
+.cte-tag{position:absolute;left:-1.5px;bottom:calc(100% + 4px);padding:2px 8px;border-radius:6px;background:var(--primary-strong);color:var(--primary-fg);font:600 11px/16px var(--f-ui,"Nunito",sans-serif);white-space:nowrap}
+.pc-shell.cte-over,.pc-shell.cte-over *{cursor:text!important}
+.cte-on,.cte-editing{pointer-events:auto!important}/* selected text takes the next press, even if it normally lets clicks through */
+/* Browse files button: plus icon stays in proportion wherever the button sits (beats .as-drop.big img etc.) */
+.ax-browse.ax-browse>img{width:16px;height:16px;margin:0;flex:none}
+/* modal dropdown lists float above the modal (js/33-modal-dropdowns.js) */
+.dd-float{position:fixed!important;z-index:200!important;margin:0!important;animation:none;min-width:0!important;max-width:none!important}
+/* Add Section step 3: template tag sits beside the heading (no separate template row); the x/max count goes right */
+.as-t h3:has(.tpill){display:flex;align-items:center;gap:8px;flex-wrap:wrap}.as-t h3 .tpill{flex:none}.as-t h3 .as-cnt{margin-left:auto}
+
+/* Collections Wall Media List: search bar with the Sort by icon inside it, fixed above the list */
+.cwp-tools{display:flex;align-items:center;gap:8px;padding:12px 28px 0;flex:none;position:relative;z-index:5}
+.cwp-tools .exh-search.sbar{flex:1 1 0;width:auto;min-width:0;height:40px;padding:0 4px 0 12px;gap:4px}
+.cwp-tools .sb-in{gap:8px}.cwp-tools .sb-in input{font-size:14px}
+.cwp-sort{flex:none}
+.dd-w.cwp-sort>.dd-list{left:auto;right:0;width:max-content;top:calc(100% + 8px)}
+.cwp-cat{width:100%}
+/* dropdown as wide as its text (Flow direction), and icons after an option's label */
+.dd-w.dd-hug{width:max-content}
+.dd-ic{flex:none;width:20px;height:20px;margin-left:8px;vertical-align:-5px}
+/* the search bar is always as wide as the rows: both leave room for the list's scrollbar, whether it shows or not */
+.cwp-tools{overflow:hidden;scrollbar-gutter:stable}
+.cwp-tools+.me-scroll{scrollbar-gutter:stable}
+/* the prototype's own settings gear steps aside in a full-screen preview: it sat on top of the Close button */
+body:has(.pv>.pv-tb) #ut-toggle{display:none}

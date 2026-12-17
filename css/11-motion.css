@@ -1,0 +1,5 @@
+/* Page transitions (js/16-page-transitions.js): fast, soft top-to-bottom entrance */
+@keyframes ptIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pt-in{animation:ptIn .28s cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--pt-d,0ms)}
+tr.pt-in{animation-name:ptFade}@keyframes ptFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.pt-in{animation:none}}

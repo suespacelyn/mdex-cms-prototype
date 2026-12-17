@@ -1,0 +1,65 @@
+/* Component sheet page, styled like the Figma documentation pages
+   (white section card, bold overline title, bullet description, divider,
+   black header bar, dashed purple specimen box) */
+.ds{display:flex;flex-direction:column;gap:24px;font-family:var(--f-ui)}
+.ds-intro{margin:0;max-width:820px;font-size:14px;line-height:22px;color:var(--text-secondary)}
+.ds-toc{display:flex;flex-wrap:wrap;gap:8px}
+.ds-toc a{padding:6px 12px;border-radius:8px;border:1px solid var(--border-base);background:#fff;font-size:13px;font-weight:600;color:var(--text-primary);text-decoration:none}
+.ds-toc a:hover{background:var(--surface-page)}
+.ds-sec{background:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 3px rgba(2,6,24,.06);scroll-margin-top:16px}
+.ds-st{margin:0;font:800 15px/20px var(--f-ui);letter-spacing:.02em;color:var(--text-primary)}
+.ds-d{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:20px;color:var(--text-secondary)}
+.ds-sec>hr{border:0;border-top:1px solid var(--text-primary);margin:6px 0 10px}
+.ds-bar{align-self:stretch;background:#000;color:#fff;border-radius:12px;padding:12px 20px;text-align:center;font:800 16px/22px var(--f-ui);letter-spacing:.04em}
+.ds-box{border:1.5px dashed #b18cf2;border-radius:6px;padding:24px;background:var(--surface-page)}
+.ds-sub{margin:16px 0 8px;font:700 11px/16px var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}.ds-sub:first-child{margin-top:0}
+.ds-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.ds-c{display:flex;flex-direction:column;gap:2px;background:#fff;border-radius:10px;padding:8px;border:1px solid var(--border-subtle)}
+.ds-c span{height:44px;border-radius:6px;border:1px solid rgba(2,6,24,.08);margin-bottom:6px}
+.ds-c b{font-size:12px;font-weight:600}.ds-c i{font-style:normal;font-size:11px;color:var(--text-muted);text-transform:uppercase}
+.ds-type{display:flex;flex-direction:column;background:#fff;border-radius:12px;border:1px solid var(--border-subtle)}
+.ds-tr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding:16px 20px}.ds-tr+.ds-tr{border-top:1px solid var(--border-subtle)}
+.ds-ts{min-width:0;overflow:hidden}.ds-ts *{margin:0}
+.ds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.ds-item{display:flex;flex-direction:column;background:#fff;border-radius:12px;border:1px solid var(--border-subtle);overflow:hidden}
+.ds-item.flag-merge{border-color:var(--status-warning)}.ds-item.flag-check{border-color:var(--border-strong)}
+.ds-spec-box{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:20px;min-height:84px;background:var(--surface-muted);overflow:auto;position:relative}
+.ds-meta,.ds-tm{display:flex;flex-direction:column;gap:4px;padding:12px 14px;font-size:12px;line-height:18px}.ds-tm{padding:0}
+.ds-meta b,.ds-tm b{font-size:14px;line-height:20px}
+.ds-meta code,.ds-tm code{align-self:flex-start;font:500 11px/16px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-muted);padding:1px 6px;border-radius:4px;color:var(--text-secondary)}
+.ds-spec{color:var(--text-muted)}.ds-u{color:var(--text-secondary)}
+.ds-fl{display:flex;align-items:flex-start;gap:8px;margin-top:2px}
+.ds-flag{flex:none;padding:2px 8px;border-radius:999px;font:700 11px/16px var(--f-ui)}
+.ds-flag.ok{background:var(--pill-success-bg);color:var(--pill-success-text)}
+.ds-flag.merge{background:var(--pill-warning-bg);color:var(--pill-warning-text)}
+.ds-flag.check{background:var(--pill-neutral-bg);color:var(--pill-neutral-text)}
+.ds-fm{color:var(--text-secondary)}
+@media (max-width:900px){.ds-tr{grid-template-columns:1fr}.ds-sec{padding:20px}}
+/* Own layout + sidebar (replaces the CMS shell on this page) */
+.ds-shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh;background:var(--surface-muted)}
+.ds-side{position:sticky;top:0;align-self:start;height:100vh;box-sizing:border-box;display:flex;flex-direction:column;gap:20px;padding:24px 16px;background:#fff;border-right:1px solid var(--border-base)}
+.ds-brand{display:flex;flex-direction:column;gap:2px;padding:0 8px}.ds-brand b{font:900 19px/26px var(--f-ui);color:#99824b}.ds-brand span{font:700 13px/18px var(--f-ui);color:var(--text-primary)}
+.ds-nav{display:flex;flex-direction:column;gap:2px;overflow:auto;flex:1}
+.ds-nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;height:38px;padding:0 10px;border-radius:8px;font:600 14px/20px var(--f-ui);color:var(--text-secondary);text-decoration:none}
+.ds-nav a:hover{background:var(--surface-muted);color:var(--text-primary)}
+.ds-nav a.on{background:var(--brand-base);color:#fff}
+.ds-nav a i{font-style:normal;font-size:11px;font-weight:700;min-width:22px;text-align:center;padding:1px 6px;border-radius:999px;background:var(--pill-neutral-bg);color:var(--pill-neutral-text)}
+.ds-nav a.on i{background:rgba(255,255,255,.25);color:#fff}
+.ds-back{justify-content:flex-start}
+.ds-main{padding:32px 36px;min-width:0}
+@media (max-width:860px){.ds-shell{grid-template-columns:1fr}.ds-side{position:static;height:auto}}
+/* Icon library (ICO helper + Component sheet grid) */
+.ico{display:inline-block;flex:none;width:var(--s,20px);height:var(--s,20px);background:currentColor;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;vertical-align:middle}
+.ds-ic-tools{display:flex;align-items:center;gap:12px;margin-bottom:16px}.ds-ic-q{width:280px}.ds-ic-n{font-size:12px;color:var(--text-muted)}
+.ds-ic{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.ds-ic-i{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 10px;border:1px solid var(--border-base);border-radius:8px;background:var(--surface-base);color:var(--text-primary);cursor:pointer;font:500 11px/14px var(--f-ui)}
+.ds-ic-i span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-muted)}
+.ds-ic-i:hover{background:var(--surface-muted)}.ds-ic-i:focus-visible{outline:2px solid var(--border-focus);outline-offset:1px}
+.ds-ic-i[hidden]{display:none}
+
+/* Sidebar component search (same pill search field as the Exhibitions search bar) */
+.ds-q.exh-search{width:100%;box-sizing:border-box;height:40px;padding:0 14px;gap:8px;flex:none}
+.ds-q input{font:500 14px/20px var(--f-ui);color:var(--text-primary)}.ds-q input::placeholder{color:var(--text-muted)}
+.ds-q:focus-within{border-color:var(--border-focus)}
+.ds-off{display:none!important}
+.ds-none{margin:24px 0;font:600 14px/20px var(--f-ui);color:var(--text-muted);text-align:center}
