@@ -77,11 +77,14 @@
 .td-vid>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fvKen 12s linear forwards}
 .td-ctl{position:relative;box-sizing:border-box;width:100%;height:calc(var(--u) * 40.12);display:flex;align-items:center;gap:calc(var(--u) * 17.83);padding:0 calc(var(--u) * 22.29);border-radius:calc(var(--u) * 44.58);background:rgba(17,22,45,.55)}
 .td-ctl[hidden]{display:none}
-.td-pp{width:calc(var(--u) * 22.29);height:calc(var(--u) * 22.29);border:0;background:none;padding:0;cursor:pointer;flex:none;display:grid;place-items:center}.td-pp img{width:56%;height:72%}
+.td-pp{width:calc(var(--u) * 22.29);height:calc(var(--u) * 22.29);border:0;background:none;padding:0;cursor:pointer;flex:none;display:grid;place-items:center}.td-pp img{width:56%;height:72%}.td-pp img.pl{width:49%}
 .td-track{flex:1;height:calc(var(--u) * 6.24);border-radius:999px;background:#11162d;position:relative;overflow:visible}
 .td-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:#dedede;width:0;animation:fvProg var(--d) linear forwards}
 .td-fill::after{content:'';position:absolute;right:calc(var(--u) * -9.67);top:50%;width:calc(var(--u) * 19.34);height:calc(var(--u) * 19.34);border-radius:50%;background:#fff;transform:translateY(-50%)}
-.gal-stage .td-fill{width:40%}
+.gal-stage .td-fill{width:40%}.td-fill.live{width:0;animation:none}
+/* the bar fades while a video plays untouched (js/40 tdBar). Hidden, it lets the tap through, so the first tap only brings it back */
+.td-ctl{transition:opacity .3s ease}.td-vid.bar-off .td-ctl{opacity:0;pointer-events:none}
+video.td-clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .td-fill.paused,.td-k.paused .td-vid>img{animation-play-state:paused}
 .td-pd{margin:0;font:400 calc(var(--u) * 17.83)/1.4375 "Noto Sans SC","Noto Sans",sans-serif;color:#fef6eb}
 .td-back{display:inline-flex;align-items:center;gap:calc(var(--u) * 11.15);height:calc(var(--u) * 37.34);padding:0 calc(var(--u) * 17.83);border:0;border-radius:999px;background:#fef6eb;color:#11162d;font:700 calc(var(--u) * 13.38) "Noto Sans SC","Noto Sans",sans-serif;cursor:pointer}

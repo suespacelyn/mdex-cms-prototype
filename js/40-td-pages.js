@@ -6,7 +6,7 @@
    - Page styles: Landing page (title and description, with their text styles) and Story page (text styles for
      every story). Edits work on a draft that shows on the canvas at once; Save page style keeps it, leaving the
      page saves it too, Cancel drops it.
-   - The canvas works like the kiosk: tap a tile to open its story, tap Explore more stories to go back.
+   - The canvas works like the kiosk: tap a tile to open its story, tap the button under it (or beside its text, which edits it) to go back.
    - Media details (Media List › Media details): the fields of the full media page, laid out like the Interactive Map's
      Hotspot Panel: story media, title, description. The canvas shows that story and every edit lands on it at once.
    State: S.td {tab, lang, view (story open in Media details and on the canvas, null = Media List and the landing page), sel, more, pg:{role,draft,orig,sc}}.
@@ -39,8 +39,8 @@ function tdRow(x,i){const d=S.td,lang=d.lang,zh=lang==='zh',more=d.more===x.id,n
 function tdListPanel(){const it=tdItems();
   return `${spOpen({cls:'md-panel',tabs:tdTabs()})}<div class="me-scroll" data-keep="td-list"><div class="me-body">${it.length?`<ol class="md-list md-ilist td-ilist">${it.map(tdRow).join('')}</ol>`:'<div class="hs-empty"><b>No stories yet</b><span>Each story is a tile on the landing page. Use Add story to get started.</span></div>'}<div class="add-foot"><button class="addrow" data-act="tdAdd">＋  Add story</button></div></div></div><input type="file" id="td-file" hidden></aside>`}
 /* Media details: same building blocks as the Hotspot Panel (title line + language button, .usq media card, fields with counters, teal page button) */
-function tdDetailsPanel(){const x=tdItem(S.td.view),lang=S.td.lang,zh=lang==='zh',a=zh?'lang="zh"':'',m=x.media,src=m&&(x.still||x.photo||x.tile);
-  const ext=m&&/\.([a-z0-9]+)$/i.exec(m.file||'')?.[1],v=k=>x[k][lang]||'';
+function tdDetailsPanel(){const x=tdItem(S.td.view),lang=S.td.lang,zh=lang==='zh',a=zh?'lang="zh"':'',m=x.media,src=m&&(tdSampleStill(m)||x.still||x.photo||x.tile);
+  const ext=m&&/\.([a-z0-9]+)$/i.exec(m.file||'')?.[1],v=k=>(k==='cta'?tdCtaOf(x):x[k])[lang]||'';
   const head=(k,l,max)=>`<div class="fhead"><label class="label" for="tdd-${k}">${l}</label><span class="count">${v(k).length} / ${max}</span></div>`;
   return `${spOpen({cls:'md-panel',tabs:tdTabs()})}
     <div class="me-head"><div class="pg-ttl hs-ttl"><h3>Media details</h3>${klBtn('tdd',lang,'tdLang')}</div></div>
@@ -50,6 +50,7 @@ function tdDetailsPanel(){const x=tdItem(S.td.view),lang=S.td.lang,zh=lang==='zh
         :upDrop({drop:'tdmedia',act:'tdReplace',arg:'media|'+x.id,text:'Choose a file<br>or drag and drop',formats:'Image / Video / Audio'})}</div>
       <div class="fgrp">${head('title','Title',64)}<input class="inp" id="tdd-title" data-tdf="title" maxlength="64" ${a} value="${esc(v('title'))}" placeholder="${zh?esc(x.title.en||'标题'):'e.g. A Peranakan Family Story'}"></div>
       <div class="fgrp">${head('caption','Description',300)}<textarea class="ta" id="tdd-caption" data-tdf="caption" maxlength="300" ${a} placeholder="${zh?esc(x.caption.en||'中文描述'):'What should visitors know?'}">${esc(v('caption'))}</textarea></div>
+      <div class="fgrp">${head('cta','Button text',TD_CTA_MAX)}<input class="inp" id="tdd-cta" data-tdf="cta" maxlength="${TD_CTA_MAX}" ${a} value="${esc(v('cta'))}" placeholder="${TD_CTA[lang]||TD_CTA.en}"></div>
     </div></div>
     <div class="me-actions"><nav class="pg-nav one" aria-label="Pages"><button type="button" class="pg-btn prev" data-act="tdCvBack" aria-label="Previous page: Media List"><img src="ui-assets/chevron-right-white-16.svg" alt="" aria-hidden="true"><span>Media List</span></button></nav></div>
     <input type="file" id="td-file" hidden></aside>`}
@@ -75,11 +76,11 @@ function tdPgLeave(){const r=S.td.pg?.role;if(tdPgKeep())toast(`${TDPG_INFO[r]} 
 
 /* ---------- canvas ---------- */
 {const _s=galStageHtml;galStageHtml=function(t){if(t!=='th')return _s(t);
-  const d=S.td,sc=galScr('th'),pg=d.pg,p={t,lang:d.lang,open:d.view,sel:d.tilt||null,paused:false,timeout:null,stage:true,lock:!!pg/* editing a page style keeps the story open */};
+  const d=S.td,sc=galScr('th'),pg=d.pg,p={t,lang:d.lang,open:d.view,sel:d.tilt||null,paused:!!d.paused,timeout:null,stage:true,lock:!!pg/* editing a page style keeps the story open */};
   const items=sc.items,land=sc.landing;
   if(pg?.role==='landing'){p.open=null;sc.landing={...land,title:pg.draft.title,desc:pg.draft.desc}}
   if(pg?.role==='story'&&!tdItem(p.open))p.open=items[0]?.id||null;
-  if(pg?.role==='story'&&!p.open){sc.items=[{id:'td-sample',title:L2('Sample title'),caption:L2('Sample description'),still:'td-assets/photo-1.jpg',wide:true,media:{kind:'video'}}];p.open='td-sample'}
+  if(pg?.role==='story'&&!p.open){sc.items=[{id:'td-sample',title:L2('Sample title'),caption:L2('Sample description'),still:'td-assets/photo-1.jpg',wide:true,media:{kind:'video',file:'peranakan-family.mp4'}}];p.open='td-sample'}
   try{return tdKiosk(p)}finally{sc.items=items;sc.landing=land}}}
 {const _c=galCanvas;galCanvas=function(t){if(t!=='th')return _c(t);
   return previewCanvas({more:ccMore('galCustomise',t),stage:`<div class="gal-stage td ${tdPortrait()?'portrait':''}">${galStageHtml(t)}</div>`,
@@ -118,7 +119,7 @@ function tdProbe(url,kind){return new Promise(ok=>{const t=setTimeout(()=>ok({})
     const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;try{c.getContext('2d').drawImage(v,0,0);c.toBlob(b=>done(b?{...o,still:URL.createObjectURL(b)}:o),'image/jpeg',.85)}catch(e){done(o)}};
   v.src=url})}
 async function tdSetMedia(x,{file,kind,dur='',url='',img=''}){
-  x.media={file,kind,dur};x.still=img||null;x.wide=true;galTouch('th');render();
+  x.media={file,kind,dur,...(url&&kind!=='image'?{src:url}:{})};x.still=img||null;x.wide=true;galTouch('th');render();
   const src=kind==='image'?(img||url):url;const r=src?await tdProbe(src,kind):img?await tdProbe(img,'image'):{};
   if(r.still)x.still=r.still;if(r.wide!=null)x.wide=r.wide;if(r.dur)x.media.dur=r.dur;
   if(!x.tile&&!x.photo&&x.still)x.photo=x.still;/* no tile image yet: the tile shows the media on paper */
@@ -139,6 +140,7 @@ Object.assign(ACT,{
   tdShow(id){if(!tdItem(id))return;Object.assign(S.td,{view:id,sel:id,more:null});render()},
   tdCvOpen(id){const d=S.td;if(d.pg)return;d.tilt=id;tdTilt(id,'.gal-stage');clearTimeout(ACT.tdCvOpen.t);ACT.tdCvOpen.t=setTimeout(()=>{if(d.tilt!==id)return;if(S.td===d&&!d.pg&&tdItem(id))d.view=d.sel=id;render();d.tilt=null/* stays tilted under the overlay as it fades in */},TD_TAP_MS)},
   tdCvBack(){if(S.td.pg)return;S.td.view=S.td.sel=null;render()},
+  tdCvPause(){S.td.paused=!S.td.paused;render()},
   tdMore(id){S.td.more=S.td.more===id?null:id;render()},
   tdReplace(a){const [slot,id]=a.split('|');S.td.more=null;S.td.up={slot,id};render();const f=document.getElementById('td-file');if(f){f.accept=slot==='tile'?'image/*':'image/*,video/*,audio/*';f.click()}},
   tdDetails(id){ACT.tdShow(id);document.getElementById('tdd-title')?.focus({preventScroll:true})},
@@ -169,7 +171,7 @@ Object.assign(ACT,{
 const tdCount=el=>{const c=el.closest('.fgrp')?.querySelector('.count');if(c)c.textContent=`${el.value.length} / ${el.maxLength}`};
 document.addEventListener('input',e=>{const el=e.target,ds=el.dataset||{},lang=S.td.lang;
   if(ds.tdrename){const x=tdItem(ds.tdrename);if(x){x.title[lang]=el.value;galTouch('th');galRefresh()}}
-  else if(ds.tdf){const x=tdItem(S.td.view);if(x){x[ds.tdf][lang]=el.value;tdCount(el);galTouch('th');galRefresh()}}
+  else if(ds.tdf){const x=tdItem(S.td.view);if(x){if(ds.tdf==='cta'&&!x.cta)x.cta={...TD_CTA};x[ds.tdf][lang]=el.value;tdCount(el);galTouch('th');galRefresh()}}
   else if(ds.tdpg&&S.td.pg){S.td.pg.draft[ds.tdpg][lang]=el.value;tdCount(el);galRefresh();tdPgBtn()}});
 document.addEventListener('keydown',e=>{if(e.target.matches?.('[data-tdrename]')&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
 document.addEventListener('focusin',e=>{if(e.target.matches?.('[data-tdrename]'))e.target.closest('li')?.setAttribute('draggable','false')});
@@ -190,3 +192,40 @@ document.addEventListener('dragend',()=>{tdDrag=null;tdOver();document.querySele
 document.addEventListener('drop',e=>{const li=tdDrag&&e.target.closest?.('[data-tdrow]');if(!li)return;e.preventDefault();const it=tdItems(),from=it.findIndex(x=>x.id===tdDrag),to=it.findIndex(x=>x.id===li.dataset.tdrow);tdDrag=null;if(from<0||to<0||from===to)return;const [x]=it.splice(from,1);it.splice(to,0,x);galTouch('th');toast(`Moved to position ${to+1}.`);render()});
 document.addEventListener('click',e=>{if(!S.td.more||!e.target.isConnected||e.target.closest('.md-more,.md-more-pop'))return;S.td.more=null;render()});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!S.td.more)return;e.preventDefault();e.stopImmediatePropagation();const id=S.td.more;S.td.more=null;render();document.querySelector(`.md-more[data-arg="${id}"]`)?.focus()},true);
+
+/* ---------- story playback ----------
+   The clip under the bar really plays. render() rebuilds the scene, so the element that is already playing is put back
+   in its place and carries on. The bar follows the clip's own time.
+   Canvas: muted, and stops on Play at the end. Full-screen preview: with sound, and goes back to the tiles at the end. */
+/* The bar shows for 1 second when a video starts, then fades. Moving the pointer over the video or tapping it brings the bar back
+   for another second. It always stays up while paused, or while its button has keyboard focus. */
+const TD_BAR_MS=1000;
+function tdBar(v,now){if(v.tagName!=='VIDEO')return;const box=v.closest('.td-vid'),c=box?.querySelector('.td-ctl');if(!c)return;clearTimeout(v.barT);
+  v.barTo??=performance.now()+TD_BAR_MS;const left=v.barTo-performance.now(),off=!v.paused&&left<=0&&!c.querySelector(':focus-visible');
+  if(off!==box.classList.contains('bar-off')){if(now){c.style.transition='none';box.classList.toggle('bar-off',off);c.offsetWidth;c.style.transition=''}/* a redraw never replays the fade */else box.classList.toggle('bar-off',off)}
+  if(!v.paused&&left>0)v.barT=setTimeout(()=>tdBar(v),left+10)}
+function tdBarShow(v){v.barTo=performance.now()+TD_BAR_MS;tdBar(v)}
+{let at='';const show=e=>{const v=e.target.closest?.('.td-vid')?.querySelector('video.td-clip'),xy=e.clientX+','+e.clientY;
+    if(e.type==='pointermove'&&xy===at)return;/* the page moved, not the pointer */at=xy;if(v)tdBarShow(v)};
+  ['pointermove','pointerdown'].forEach(k=>document.addEventListener(k,show,{passive:true,capture:true}))}
+['playing','pause'].forEach(k=>document.addEventListener(k,e=>{if(e.target.matches?.('video.td-clip'))tdBarShow(e.target)},true));
+['focusin','focusout'].forEach(k=>document.addEventListener(k,e=>{const v=e.target.closest?.('.td-ctl')?.parentElement.querySelector('video.td-clip');if(v)tdBarShow(v)}));
+const tdClips=()=>[...document.querySelectorAll('.td-play:not(.leaving) .td-clip')];
+function tdClipPaint(){let on=false;tdClips().forEach(v=>{const f=v.closest('.td-vid').querySelector('.td-fill');if(f&&v.duration)f.style.width=v.currentTime/v.duration*100+'%';if(!v.paused)on=true});return on}
+function tdClipRun(){cancelAnimationFrame(tdClipRun.r);const go=()=>{if(tdClipPaint())tdClipRun.r=requestAnimationFrame(go)};go()}
+function tdClipKeep(draw){
+  const was=[...document.querySelectorAll('.td-clip')].map(v=>({v,pv:!!v.closest('.gal-pv'),src:v.getAttribute('src')}));
+  const d=S.td;if(d.playing!==d.view){d.playing=d.view;d.paused=false}/* another story starts from its beginning */
+  const r=draw(),p=S.galPv;
+  tdClips().forEach(n=>{const pv=!!n.closest('.gal-pv'),o=was.find(w=>!w.v.isConnected&&w.pv===pv&&w.src===n.getAttribute('src'));const v=o?o.v:n;if(o)n.replaceWith(v);
+    if(!pv)v.muted=true;
+    const play=pv?!p.paused&&p.timeout==null:!S.td.paused&&!p;
+    if(!play)v.pause();else if(v.paused)v.play().catch(e=>{if(e.name==='NotAllowedError'&&!v.muted){v.muted=true;v.play().catch(()=>{})}})});
+  document.querySelectorAll('.td-play.leaving .td-clip').forEach(v=>v.pause());
+  was.forEach(w=>{if(!w.v.isConnected)w.v.pause()});
+  tdClips().forEach(v=>tdBar(v,true));tdClipRun();return r}
+{const _r=render;render=function(){const a=arguments;return tdClipKeep(()=>_r.apply(this,a))}}
+{const _g=galRefresh;galRefresh=function(){return tdClipKeep(()=>_g())}}
+['play','loadedmetadata','seeked'].forEach(k=>document.addEventListener(k,e=>{if(e.target.matches?.('.td-clip'))tdClipRun()},true));
+document.addEventListener('ended',e=>{const v=e.target;if(!v.matches?.('.td-clip')||v.closest('.leaving'))return;
+  if(v.closest('.gal-pv')){if(S.galPv?.open!=null)ACT.galPvBack()}else{S.td.paused=true;render()}},true);

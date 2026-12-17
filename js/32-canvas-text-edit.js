@@ -20,7 +20,8 @@ function cteDataField(o,lang,max,multi,save){if(!o)return null;const ph=o.en||''
     dispatchEvent(e){if(e.type==='change'){o[lang]=this.value;save();render()}}}}
 function cteData(){if(S.page!=='editor')return [];
   if(S.sec==='th'){const d=S.td,l=d.lang,t=()=>galTouch('th'),sc=galScr('th'),it=sc.items,pg=d.pg?.role,x=pg==='landing'?null:it.find(i=>i.id===d.view)||(pg==='story'?it[0]:null);
-    return x?[cteDataField(x.title,l,64,false,t),cteDataField(x.caption,l,300,true,t)]
+    const c=x&&{...tdCtaOf(x)};
+    return x?[cteDataField(x.title,l,64,false,t),cteDataField(x.caption,l,300,true,t),cteDataField(c,l,TD_CTA_MAX,false,()=>{x.cta=c;t()})]
       :[...(pg==='landing'?[]:[cteDataField(sc.landing?.title,l,48,false,t),cteDataField(sc.landing?.desc,l,300,true,t)]),...it.map(i=>cteDataField(i.title,l,64,false,t))]}
   if(S.sec==='cw'){const d=S.cwp,it=galScr('cw').items,x=it.find(i=>i.id===d.view)||(d.pg?it[0]:null),t=()=>galTouch('cw');if(!x)return [];
     const det=k=>x.details?.[k]?{isConnected:true,tagName:'INPUT',value:x.details[k],placeholder:'',getAttribute:()=>null,blur(){},dispatchEvent(e){if(e.type==='change'){x.details[k]=this.value;t();render()}}}:null;

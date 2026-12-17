@@ -102,17 +102,26 @@ function tdCard(x,i,sel,lang,stage){
 const TD_TAP_MS=100;/* tap to story: just enough to see the tile start to tilt, which carries on as the story fades in */
 /* tapping a tile tilts it, without redrawing the kiosk so the tilt can ease in */
 function tdTilt(id,root){document.querySelectorAll(root+' .tdc').forEach(e=>e.classList.toggle('sel',e.dataset.arg===id))}
+/* sample footage for the four demo stories (free clips from Pexels, the number is the video's id there). Uploaded media plays its own file */
+const TD_SAMPLE={'peranakan-family.mp4':'pexels-14371850-shophouses','mixed-heritage.mp4':'pexels-20737976-indoor-fountain','new-migrant-family.mp4':'pexels-14372139-downtown','young-adults.mp4':'pexels-35061521-skyline-night'};
+const tdClipOf=m=>!m||m.kind==='image'?'':m.src||(TD_SAMPLE[m.file]?`td-assets/clips/${TD_SAMPLE[m.file]}.mp4`:'');
+const tdSampleStill=m=>m&&!m.src&&TD_SAMPLE[m.file]?`td-assets/clips/${TD_SAMPLE[m.file]}.jpg`:'';
+const TD_PLAY='<img class="pl" src="ui-assets/k-play-glyph-white.svg" alt="">',TD_PAUSE='<img src="td-assets/pause.svg" alt="">';
+/* the button under a story: each story has its own text (Media details › Button text). Left empty, it uses the standard wording */
+const TD_CTA={en:'Explore more stories',zh:'探索更多故事'},TD_CTA_MAX=30;
+const tdCtaOf=x=>x.cta||TD_CTA,tdCta=(x,lang)=>(tdCtaOf(x)[lang]||'').trim()||TD_CTA[lang]||TD_CTA.en;
 function tdKiosk(p){
   const t='th',sc=galScr(t),st=sc.settings,lang=p.lang,zh=lang==='zh';
   const items=sc.items,cur=items.find(x=>x.id===p.open);
+  const clip=tdClipOf(cur?.media);
   const logo=logoOn(st)?`${secLogoUrl(GAL.th.section)?`<img class="td-logo p-${(st.logoPlace||'Top left').toLowerCase().replace(' ','-')}" src="${secLogoUrl(GAL.th.section)}" alt="Exhibition logo">`:''}`:'';
   const grid=`<div class="td-grid">${items.map((x,i)=>tdCard(x,i,p.sel===x.id,lang,p.stage)).join('')}</div>`;
   const play=cur?`<div class="td-play" role="dialog" aria-label="${esc(cur.title[lang]||cur.title.en)}"><div class="td-ov" ${p.lock?'':`data-act="${p.stage?'tdCvBack':'galPvBack'}"`}></div>
       <div class="td-pc"><h2 class="td-pt">${esc(cur.title[lang]||cur.title.en)}</h2>
-        <div class="td-vid ${cur.wide!==false?'wide':'tall'}">${cur.media&&(cur.still||cur.photo||cur.tile)?`<img src="${cur.still||cur.photo||cur.tile}" alt="">`:''}
-          <div class="td-ctl" ${!cur.media||cur.media.kind==='image'?'hidden':''}><button class="td-pp" data-act="${p.stage?'noop':'galPvPause'}" aria-label="${p.paused?'Play':'Pause'}">${p.paused?'<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M7 4.5v15l13-7.5z" fill="#fef6eb"/></svg>':`<img src="td-assets/pause.svg" alt="">`}</button><span class="td-track"><span class="td-fill ${p.paused?'paused':''}" style="--d:${GAL_SAMPLE_MS}ms"></span></span></div></div>
+        <div class="td-vid ${cur.wide!==false?'wide':'tall'}">${cur.media&&(cur.still||cur.photo||cur.tile)&&!(clip&&cur.media.kind==='video')?`<img src="${cur.still||cur.photo||cur.tile}" alt="">`:''}${clip?`<${cur.media.kind==='audio'?'audio':'video'} class="td-clip" src="${esc(clip)}" playsinline preload="auto" ${p.stage?'muted':''}></${cur.media.kind==='audio'?'audio':'video'}>`:''}
+          <div class="td-ctl" ${!cur.media||cur.media.kind==='image'?'hidden':''}><button class="td-pp" data-act="${p.stage?'tdCvPause':'galPvPause'}" aria-label="${p.paused?'Play':'Pause'}">${p.paused?TD_PLAY:TD_PAUSE}</button><span class="td-track"><span class="td-fill ${clip?'live':''} ${p.paused?'paused':''}" style="--d:${GAL_SAMPLE_MS}ms"></span></span></div></div>
         <p class="td-pd">${esc(cur.caption[lang]||cur.caption.en)}</p>
-        <button class="td-back" data-act="${p.stage?'tdCvBack':'galPvBack'}"><img src="td-assets/arrow-back.svg" alt=""><span>${zh?'探索更多故事':'Explore more stories'}</span></button></div></div>`:'';
+        <button class="td-back" data-act="${p.stage?'tdCvBack':'galPvBack'}"><img src="td-assets/arrow-back.svg" alt=""><span>${esc(tdCta(cur,lang))}</span></button></div></div>`:'';
   const to=p.timeout!=null?kTimeout(lang,p.timeout).replace('data-act="toYes"','data-act="galToYes"').replace('data-act="toNo"','data-act="galToNo"'):'';
   return `<div class="kscene td-k ${st.orientation==='Portrait'?'portrait':''}" style="--bgc:${st.bgColour}">
     <div class="td-bg"></div>${logo}
@@ -205,7 +214,7 @@ function galPreview(){
   return `<div class="pv gal-pv" role="dialog" aria-label="Preview of ${esc(g.tpl)}">${p.t==='th'?tdKiosk(p):cwKiosk(p)}
     ${pvBar([['Show session timeout',PV_TIMER,'galToShow'],['Close preview',PV_X,'galPvClose']])}</div>`;
 }
-function galIdleArm(){clearTimeout(galIdleArm.t);const p=S.galPv;if(!p||p.timeout!=null)return;if(p.open!=null&&!p.paused&&p.t==='th'){const left=Math.max(0,GAL_SAMPLE_MS-(Date.now()-(p.started||Date.now())));galIdleArm.t=setTimeout(()=>{if(S.galPv&&S.galPv.open!=null&&!S.galPv.paused){S.galPv.open=null;S.galPv.sel=null;render();galIdleArm()}},left);return}if(p.t==='cw'&&!cwBusy(p))return;/* nobody is using the wall */const sec=galScr(p.t).settings.timer??5;if(!sec)return;galIdleArm.t=setTimeout(galToStart,sec*1000)}
+function galIdleArm(){clearTimeout(galIdleArm.t);const p=S.galPv;if(!p||p.timeout!=null)return;if(p.open!=null&&!p.paused&&p.t==='th'){const v=document.querySelector('.gal-pv .td-clip');if(v&&!v.error)return;/* a real clip closes the story when it ends (js/40) */const left=Math.max(0,GAL_SAMPLE_MS-(Date.now()-(p.started||Date.now())));galIdleArm.t=setTimeout(()=>{if(S.galPv&&S.galPv.open!=null&&!S.galPv.paused){S.galPv.open=null;S.galPv.sel=null;render();galIdleArm()}},left);return}if(p.t==='cw'&&!cwBusy(p))return;/* nobody is using the wall */const sec=galScr(p.t).settings.timer??5;if(!sec)return;galIdleArm.t=setTimeout(galToStart,sec*1000)}
 function galToStart(){const p=S.galPv;if(!p)return;TIMEOUT_COUNT=toCountOf(galScr(p.t).settings);p.timeout=TIMEOUT_COUNT;render();clearInterval(galToStart.t);galToStart.t=setInterval(()=>{if(!S.galPv||S.galPv.timeout==null){clearInterval(galToStart.t);return}S.galPv.timeout--;if(S.galPv.timeout<=0){galToEnd();return}const n=document.getElementById('kto-n'),r=document.getElementById('kto-ring');if(n)n.textContent=S.galPv.timeout;if(r)r.style.setProperty('--p',S.galPv.timeout/TIMEOUT_COUNT)},1000)}
 function galToEnd(){clearInterval(galToStart.t);const p=S.galPv;if(!p)return;if(p.t==='cw'){p.panes[p.act??1]=null;p.timeout=null;render();galIdleArm();toast('Session ended. That display is back on the wall.');return}Object.assign(p,{timeout:null,open:null,sel:null,paused:false,panel:null,cat:'all',liked:{}});render();galIdleArm();toast('Session ended. The screen is back at the start.')}
 ['pointermove','pointerdown','keydown','wheel'].forEach(ev=>document.addEventListener(ev,()=>{if(S.galPv&&S.galPv.timeout==null)galIdleArm()},{passive:true}));

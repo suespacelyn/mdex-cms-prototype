@@ -693,6 +693,7 @@ html{scrollbar-gutter:stable}
 .md-dur-opt{cursor:default}
 .md-dur-opt .dl{flex:1}
 .dur-pill{display:inline-flex;align-items:center;gap:2px;height:26px;padding:0 10px;border-radius:999px;background:var(--surface-muted,#f1f5f9);border:1px solid transparent;font:600 12px/16px var(--f-ui);color:var(--text-primary);cursor:text}
+.md-dur-opt:hover .dur-pill{background:#fff}/* stands out on the grey hover row */
 .dur-pill:focus-within{border-color:var(--primary-strong,#3a94a4);background:#fff}
 .dur-pill input{width:3ch;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:right;outline:none;-moz-appearance:textfield}
 .dur-pill input::-webkit-outer-spin-button,.dur-pill input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
