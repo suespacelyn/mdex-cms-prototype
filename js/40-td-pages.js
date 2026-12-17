@@ -1,7 +1,7 @@
 /* Thematic Display: same editor flow as Moving Display and the Interactive Map.
    Side panel tabs: Media List | Page styles.
    - Media List rows edit in place: click the thumbnail to replace the tile image, type in the name to rename,
-     ⋮ = Edit media details, Replace tile image, Replace story media, Duplicate, Delete. Click a row (or a tile on
+     ⋮ = Edit media details, Replace tile image, Duplicate, Delete. Click a row (or a tile on
      the canvas) to open its Media details. The Language button on the title line sets the language you edit and preview.
    - Page styles: Landing page (title and description, with their text styles) and Story page (text styles for
      every story). Edits work on a draft that shows on the canvas at once; Save page style keeps it, leaving the
@@ -35,7 +35,7 @@ function tdRow(x,i){const d=S.td,lang=d.lang,zh=lang==='zh',more=d.more===x.id,n
     <button type="button" class="mt mt-btn ${x.tile?'tile':''}" data-act="tdReplace" data-arg="tile|${x.id}" aria-label="Replace tile image for ${n}" title="Replace tile image">${src?`<img src="${src}" alt="">`:`<span class="mt-ico">${x.media?.kind==='audio'?'♪':'▶'}</span>`}${TD_SWAP}</button>
     <span class="t"><input class="md-name-in" data-tdrename="${x.id}" value="${esc(x.title[lang]||'')}" placeholder="${zh?esc(x.title.en||'名称'):'Untitled'}" ${zh?'lang="zh"':''} aria-label="Story name${zh?' (中文)':''}" maxlength="64"><span>${x.media?TD_KINDS[x.media.kind]+(x.media.dur?', '+x.media.dur:''):'No media yet'}</span></span></div>
     <button class="card-more md-more" data-act="tdMore" data-arg="${x.id}" aria-haspopup="menu" aria-expanded="${more}" aria-label="More for ${n}" title="More">${KEBAB}</button>
-    ${more?`<div class="cm-pop md-more-pop" role="menu" aria-label="More for ${n}">${opt('tdDetails',x.id,'pencil-16','Edit media details')}${opt('tdReplace','tile|'+x.id,'ax-image','Replace tile image')}${opt('tdReplace','media|'+x.id,'ax-image','Replace story media')}${opt('tdDup',x.id,'copy-20','Duplicate')}<hr>${opt('tdDel',x.id,'trash-18','Delete','danger')}</div>`:''}</li>`}
+    ${more?`<div class="cm-pop md-more-pop" role="menu" aria-label="More for ${n}">${opt('tdDetails',x.id,'pencil-16','Edit media details')}${opt('tdReplace','tile|'+x.id,'ax-image','Replace tile image')}${opt('tdDup',x.id,'copy-20','Duplicate')}<hr>${opt('tdDel',x.id,'trash-18','Delete','danger')}</div>`:''}</li>`}
 function tdListPanel(){const it=tdItems();
   return `${spOpen({cls:'md-panel',tabs:tdTabs()})}<div class="me-scroll" data-keep="td-list"><div class="me-body">${it.length?`<ol class="md-list md-ilist td-ilist">${it.map(tdRow).join('')}</ol>`:'<div class="hs-empty"><b>No stories yet</b><span>Each story is a tile on the landing page. Use Add story to get started.</span></div>'}<div class="add-foot"><button class="addrow" data-act="tdAdd">＋  Add story</button></div></div></div><input type="file" id="td-file" hidden></aside>`}
 /* Media details: same building blocks as the Hotspot Panel (title line + language button, .usq media card, fields with counters, teal page button) */
@@ -82,9 +82,8 @@ function tdPgLeave(){const r=S.td.pg?.role;if(tdPgKeep())toast(`${TDPG_INFO[r]} 
   if(pg?.role==='story'&&!p.open){sc.items=[{id:'td-sample',title:L2('Sample title'),caption:L2('Sample description'),still:'td-assets/photo-1.jpg',wide:true,media:{kind:'video'}}];p.open='td-sample'}
   try{return tdKiosk(p)}finally{sc.items=items;sc.landing=land}}}
 {const _c=galCanvas;galCanvas=function(t){if(t!=='th')return _c(t);
-  const n=tdItems().length;
   return previewCanvas({more:ccMore('galCustomise',t),stage:`<div class="gal-stage td ${tdPortrait()?'portrait':''}">${galStageHtml(t)}</div>`,
-    toolbar:ccToolbar(['galPreview',t,'Preview on the kiosk'],`${n} ${n===1?'story':'stories'}, shown as tiles on the landing page. Tap a tile to see its story, drag rows to reorder`)})}}
+    toolbar:ccToolbar(['galPreview',t,'Fullscreen preview'],'Tap on a tile to explore more')})}}
 
 /* Story overlay on the canvas fades in over the tiles and back out to them. render() redraws the canvas, so a fade still running
    is picked up where it was. The dark blur and the story fade separately: fading their parent would switch the blur off until the end. */

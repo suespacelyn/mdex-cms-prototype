@@ -91,7 +91,7 @@ function cwpPgLeave(){if(cwpPgKeep())toast('Artefact page style saved.');S.cwp.p
   try{return cwKiosk(p)}finally{sc.items=items}}}
 {const _c=galCanvas;galCanvas=function(t){if(t!=='cw')return _c(t);
   return previewCanvas({more:ccMore('galCustomise',t),stage:`<div class="gal-stage cw" style="--bgc:${galScr(t).settings.bgColour}">${galStageHtml(t)}</div>`,
-    toolbar:ccToolbar(['galPreview',t,'Preview on the kiosk'],'Tap on an artefact to see its details')})}}
+    toolbar:ccToolbar(['galPreview',t,'Fullscreen preview'],'Tap on an artefact to see its details')})}}
 /* the kiosk's own buttons, when they are pressed on the canvas instead of the full preview */
 const cwpPaneAt=(el,e)=>{const k=el.closest('.cw-k').getBoundingClientRect(),r=el.getBoundingClientRect(),x=e&&e.clientX?e.clientX:r.left+r.width/2;return Math.max(0,Math.min(2,Math.floor((x-k.left)/k.width*3)))};
 Object.entries({

@@ -229,13 +229,13 @@ function mdStage(it,{lang='en',kiosk=false,extra=''}={}){
 }
 const kcol=c=>String(c).toLowerCase()===DEFAULT_FC.toLowerCase()?'#fff':c;
 function mdCanvas(){
-  const m=S.md,it=mdStageItem(),n=MD.items.length;
+  const m=S.md,it=mdStageItem();
   const area=it?`<div class="md-stage" style="--gz:1">${mdStage(it,{lang:m.lang})}</div>`
     :`<div class="drop md-drop" data-drop="mdmedia" data-act="mdUpload" role="button" tabindex="0">${upIco(1)}<h3>No media items yet</h3><p class="hint">Drag &amp; drop, or browse. JPG / PNG, 1920 × 1080, up to 50MB</p></div>`;
   return previewCanvas({more:ccMore(),picker:`${it?`<p class="hint cc-pglabel">${S.md.tab==='pages'&&S.md.pgRole?PG_INFO[S.md.pgRole][0]+' style':mdPosLabel(it)}</p>`:'<p class="hint">No media yet</p>'}
       <div class="tools">
         <input type="file" id="md-file" data-file="mdmedia" accept="image/*,video/*,audio/*" multiple hidden>
-      </div>`,stage:area,toolbar:ccToolbar(it?['mdFull','','Preview the sequence playing (P)']:null,`${n} media item${n===1?'':'s'}, they play in sequence on the kiosk, drag to reorder`)});
+      </div>`,stage:area,toolbar:ccToolbar(it?['mdFull','','Fullscreen preview']:null,'Media you add plays in sequence')});
 }
 function mdTabs(){/* tab layout shared with the Interactive Map panel (.ptabs); add more tabs here */
   const m=S.md,cnt=`<span class="cnt">${MD.items.length}</span>`;

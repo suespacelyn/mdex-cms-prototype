@@ -755,9 +755,16 @@ html{scrollbar-gutter:stable}
 /* Tooltip: one style everywhere (js/31-tooltip.js), same as the canvas Help tooltip .cc-tip */
 .ui-tip{position:fixed;z-index:9999;width:max-content;max-width:260px;padding:8px 12px;border-radius:8px;background:var(--slate-900,#0f172b);color:#fff;font:500 12px/16px var(--f-ui);text-align:left;text-transform:none;letter-spacing:normal;white-space:normal;overflow-wrap:anywhere;box-shadow:0 8px 16px -6px rgba(2,6,24,.25);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s ease,transform .15s ease,visibility .15s;pointer-events:none}
 .ui-tip.up{transform:translateY(4px)}
+/* at the side of a reorder handle: .sl = left of it, .sr = right of it */
+.ui-tip.sl{transform:translateX(4px)}.ui-tip.sr{transform:translateX(-4px)}
 .ui-tip.on{opacity:1;visibility:visible;transform:none}
 .ui-tip-a{position:absolute;left:var(--ax,50%);bottom:100%;margin-left:-5px;border:5px solid transparent;border-bottom-color:var(--slate-900,#0f172b)}
 .ui-tip.up .ui-tip-a{bottom:auto;top:100%;border-bottom-color:transparent;border-top-color:var(--slate-900,#0f172b)}
+.ui-tip:is(.sl,.sr) .ui-tip-a{top:50%;bottom:auto;margin:-5px 0 0;border-color:transparent}
+.ui-tip.sl .ui-tip-a{left:100%;border-left-color:var(--slate-900,#0f172b)}
+.ui-tip.sr .ui-tip-a{left:auto;right:100%;border-right-color:var(--slate-900,#0f172b)}
+/* the handle is thin: a wider invisible area makes it easier to hover and grab */
+.md-row .grip{position:relative}.md-row .grip::after{content:"";position:absolute;inset:-8px -4px -8px -10px}
 .role-pill[data-rtip]::after,.ptabs .ptab-tip::after{content:none!important;display:none!important}
 /* Base map › Map image: remove button only on hover / keyboard focus */
 .impg-map .us-x{opacity:0;transition:opacity .15s ease,background .15s}

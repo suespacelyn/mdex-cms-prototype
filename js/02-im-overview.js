@@ -41,14 +41,13 @@ function switchEl(id,attr,on,label){return `<label class="swt"><span class="sw">
 function canvasPanel(){
   const sc=scr(),placing=S.mode==='place',d=S.drawer;
   const hint=!sc.map?'Upload a base map, then start placing hotspots on it.':placing?(S.popover?'Choose a media type: press 1–5, or Esc to cancel':'Click the map to drop the hotspot. Esc cancels'):'Base map';
-  const n=sc.hotspots.length;
   let mapArea;
   if(!sc.map)mapArea=`<div class="drop" data-drop="map">${upIco(1)}<h3>Upload a base map</h3><p class="hint">Drag &amp; drop, or browse. JPG / PNG, 1920 × 1080, up to 50MB</p><button class="pill primary" data-act="openUpload">Upload map</button></div>`;
   else if(d&&S.panelTab==='edit'&&ppOn(d.draft))mapArea=`<div class="stage-scene">${kscene({cms:true,h:d.draft,lang:d.lang})}</div>`;
   else mapArea=stage();
   /* Upload map / Add hotspot sit in the header row, just left of the ⋮ menu; the row below only shows the placing hint */
   const tools=`<div class="tools"><button class="btn" data-act="openUpload">Upload map</button><button class="btn add-hs-btn ${placing?'':'primary'}" data-act="addHotspot" ${sc.map?'':'disabled'}><span class="${placing?'':'on'}">Add hotspot</span><span class="${placing?'on':''}">Done</span></button></div>`;
-  return previewCanvas({more:tools+ccMore(),picker:!sc.map?`<p class="hint">${hint}</p>`:''/* no hint line while placing: the canvas keeps its position (the on-map "Tap to add hotspot" chip guides instead) */,stage:mapArea,toolbar:ccToolbar(['openPreview','','Preview on the kiosk'],`${n} hotspot${n===1?'':'s'} placed, ${d&&S.panelTab==='edit'?'tap another hotspot to edit it, or the map to add one':'tap a hotspot to edit it, drag to move it, or tap the map to add one'}`,['zoom',S.zoom])});
+  return previewCanvas({more:tools+ccMore(),picker:!sc.map?`<p class="hint">${hint}</p>`:''/* no hint line while placing: the canvas keeps its position (the on-map "Tap to add hotspot" chip guides instead) */,stage:mapArea,toolbar:ccToolbar(['openPreview','','Fullscreen preview'],d&&S.panelTab==='edit'?'Tap another hotspot to edit it, or the map to add one':'Tap a hotspot to edit it, drag to move it, or tap the map to add one',['zoom',S.zoom])});
 }
 function mapLayer(m){return m.kind==='sample'?`<div class="map">${MAPS[m.variant]}</div>`:`<div class="map file"><img src="${m.url}" alt=""></div>`}
 const DEFAULT_PINS=['#3b8e9a','#3a94a4'];
